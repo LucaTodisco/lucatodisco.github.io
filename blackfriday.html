@@ -30,6 +30,8 @@
             margin: 0 auto;
             padding: 36px 20px 50px 20px;
             box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
         }
 
         /* Barra superiore con pulsante Home a sinistra e identità del sito a destra */
@@ -88,7 +90,7 @@
         /* Intestazione della pagina */
         .header {
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 36px;
         }
 
         .header-title-row {
@@ -113,235 +115,81 @@
             letter-spacing: -0.5px;
         }
 
-        .header p {
-            margin: 0;
-            font-size: 18px;
-            color: #94a3b8;
+        /* Riquadro messaggio di chiusura e rimando al 2027 */
+        .closed-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        /* Griglia per i 4 giochi */
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            align-items: stretch;
-            gap: 28px;
-        }
-
-        /* Singola card del gioco */
-        .game-card {
+        .closed-card {
+            width: 100%;
+            max-width: 720px;
             background-color: #161b24;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 18px;
-            padding: 24px;
+            padding: 36px 28px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
             box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .game-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(255, 255, 255, 0.24);
-        }
-
-        .game-title {
-            margin: 0;
-            font-size: 25px;
-            font-weight: bold;
             text-align: center;
-            color: #ffffff;
-        }
-
-        /* Sezione superiore: QR Code + Ricompensa immediata */
-        .instant-section {
-            background-color: #0e1117;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 16px;
-            box-sizing: border-box;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            gap: 16px;
         }
 
-        .section-badge {
-            align-self: flex-start;
+        .status-badge {
+            display: inline-block;
             font-size: 12px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            padding: 4px 10px;
+            padding: 5px 12px;
             border-radius: 999px;
-            margin-bottom: 14px;
-        }
-
-        .badge-instant {
             background: rgba(226, 232, 240, 0.14);
             color: #e2e8f0;
         }
 
-        .badge-creator {
-            background: rgba(148, 163, 184, 0.16);
-            color: #cbd5e1;
-        }
-
-        .badge-special {
-            background: rgba(255, 255, 255, 0.16);
-            color: #f8fafc;
-        }
-
-        .instant-row {
-            display: flex;
-            align-items: stretch;
-            justify-content: space-between;
-            gap: 16px;
-        }
-
-        .qr-box,
-        .instant-reward-box {
-            flex: 1 1 0;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            text-align: center;
-        }
-
-        .media-caption {
-            font-size: 13px;
-            font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 10px;
+        .closed-card h2 {
+            margin: 0;
+            font-size: 26px;
+            color: #ffffff;
             line-height: 1.3;
         }
 
-        .qr-img {
-            width: 140px;
-            height: 140px;
-            object-fit: contain;
-            border-radius: 10px;
-            background-color: #ffffff;
-            padding: 6px;
-            box-sizing: border-box;
-        }
-
-        .qr-fallback {
-            margin: 10px 0 0 0;
-            font-size: 12px;
+        .closed-card p {
+            margin: 0;
+            font-size: 16px;
             color: #94a3b8;
-            line-height: 1.4;
+            line-height: 1.6;
+            max-width: 580px;
         }
 
-        .qr-fallback a {
-            color: #e2e8f0;
-            text-decoration: underline;
-            font-weight: 600;
+        .next-edition {
+            width: 100%;
+            max-width: 560px;
+            margin-top: 6px;
+            padding: 16px 20px;
+            background-color: #0e1117;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 15px;
+            color: #cbd5e1;
+            line-height: 1.5;
         }
 
-        .qr-fallback a:hover {
+        .next-edition strong {
             color: #ffffff;
         }
 
-        .instant-reward-img {
-            width: 100%;
-            max-width: 190px;
-            height: 140px;
-            object-fit: cover;
-            border-radius: 10px;
-            background-color: #1e2532;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        /* Sezione inferiore: Anteprima possibili ricompense creator */
-        .creator-section {
-            flex: 1;
-            background-color: #0e1117;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 16px;
-            box-sizing: border-box;
+        .card-actions {
+            margin-top: 8px;
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            text-align: center;
-        }
-
-        .creator-header {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .creator-desc {
-            font-size: 13px;
-            color: #94a3b8;
-            margin: 0 0 12px 0;
-            line-height: 1.4;
-        }
-
-        .creator-preview-img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            border-radius: 10px;
-            background-color: #1e2532;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        /* Slot speciale Brawl Stars Extra */
-        .extra-slot {
-            margin-top: 28px;
-            background-color: #161b24;
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: 18px;
-            padding: 24px;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .extra-header {
-            text-align: center;
-        }
-
-        .extra-deadline {
-            margin: 6px 0 0 0;
-            font-size: 14px;
-            font-weight: 600;
-            color: #cbd5e1;
-        }
-
-        .extra-panel {
-            background-color: #0e1117;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 14px;
-            padding: 18px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .extra-row {
-            display: flex;
-            align-items: stretch;
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 28px;
-        }
-
-        .extra-panel .qr-box,
-        .extra-panel .instant-reward-box {
-            max-width: 340px;
-        }
-
-        .extra-panel .instant-reward-img {
-            max-width: 240px;
-            height: 150px;
+            gap: 12px;
         }
 
         /* Stile del Footer con link sempre grigi */
@@ -374,7 +222,7 @@
             text-decoration: underline;
         }
 
-        /* Tablet e smartphone: giochi disposti in colonna */
+        /* Tablet e smartphone */
         @media (max-width: 768px) {
             .main-content {
                 padding: 24px 16px 36px 16px;
@@ -399,7 +247,7 @@
             }
 
             .header {
-                margin-bottom: 28px;
+                margin-bottom: 24px;
             }
 
             .darkbg-logo {
@@ -411,47 +259,21 @@
                 font-size: 32px;
             }
 
-            .header p {
-                font-size: 16px;
+            .closed-card {
+                padding: 26px 18px;
             }
 
-            .games-grid {
-                grid-template-columns: 1fr;
-                gap: 20px;
+            .closed-card h2 {
+                font-size: 22px;
             }
 
-            .game-card,
-            .extra-slot {
-                padding: 18px;
+            .closed-card p {
+                font-size: 15px;
             }
 
-            .extra-slot {
-                margin-top: 20px;
-            }
-
-            .instant-row,
-            .extra-row {
-                flex-direction: column;
-                align-items: center;
-                gap: 16px;
-            }
-
-            .qr-box,
-            .instant-reward-box,
-            .extra-panel .qr-box,
-            .extra-panel .instant-reward-box {
-                flex: none;
+            .card-actions {
                 width: 100%;
-                max-width: none;
-            }
-
-            .instant-reward-img,
-            .extra-panel .instant-reward-img {
-                max-width: 240px;
-            }
-
-            .creator-preview-img {
-                height: 145px;
+                flex-direction: column;
             }
         }
     </style>
@@ -474,149 +296,20 @@
                 <img src="./img/general/DarkBG.png" alt="Logo DarkBG" class="darkbg-logo">
                 <h1>Black Friday 2026</h1>
             </div>
-            <p>Scansiona il QR Code per la ricompensa immediata e scopri i premi che potrò mettere in palio!</p>
         </div>
 
-        <div class="games-grid">
-            <!-- 1. CLASH ROYALE -->
-            <div class="game-card">
-                <h2 class="game-title">Clash Royale</h2>
-
-                <!-- Fascia 1: QR + Ricompensa immediata -->
-                <div class="instant-section">
-                    <span class="section-badge badge-instant">Ricompensa Immediata</span>
-                    <div class="instant-row">
-                        <div class="qr-box">
-                            <span class="media-caption">Scansiona il QR</span>
-                            <img src="./img/blackfriday/qr-clash-royale.png" alt="QR Code Clash Royale" class="qr-img">
-                            <p class="qr-fallback">Non riesci a scansionare? <a href="https://store.supercell.com/clashroyale?voucher=14b8cb6e-3446-4550-b866-6f846a641a27" target="_blank" rel="noopener noreferrer">Ecco il link</a></p>
-                        </div>
-                        <div class="instant-reward-box">
-                            <span class="media-caption">Ottieni subito</span>
-                            <img src="./img/blackfriday/immediata-clash-royale.png" alt="Ricompensa immediata Clash Royale" class="instant-reward-img">
-                        </div>
-                    </div>
+        <!-- Messaggio di ringraziamento e rimando al 2027 -->
+        <div class="closed-wrapper">
+            <div class="closed-card">
+                <span class="status-badge">Evento Concluso</span>
+                <h2>Grazie a tutti per aver partecipato!</h2>
+                <p>Le ricompense e i QR Code dedicati al Black Friday 2026 non sono più disponibili. Grazie di cuore per il supporto e per aver riscattato i premi insieme alla community!</p>
+                <div class="next-edition">
+                    Appuntamento al <strong>Black Friday 2027</strong>.
                 </div>
-
-                <!-- Fascia 2: Possibili ricompense Creator -->
-                <div class="creator-section">
-                    <div class="creator-header">
-                        <span class="section-badge badge-creator">Possibili Ricompense Creator</span>
-                        <p class="creator-desc">Anteprima dei premi extra che potrò distribuire</p>
-                    </div>
-                    <img src="./img/blackfriday/creator-clash-royale.png" alt="Possibili ricompense creator Clash Royale" class="creator-preview-img">
-                </div>
-            </div>
-
-            <!-- 2. BRAWL STARS -->
-            <div class="game-card">
-                <h2 class="game-title">Brawl Stars</h2>
-
-                <!-- Fascia 1: QR + Ricompensa immediata -->
-                <div class="instant-section">
-                    <span class="section-badge badge-instant">Ricompensa Immediata</span>
-                    <div class="instant-row">
-                        <div class="qr-box">
-                            <span class="media-caption">Scansiona il QR</span>
-                            <img src="./img/blackfriday/qr-brawl-stars.png" alt="QR Code Brawl Stars" class="qr-img">
-                            <p class="qr-fallback">Non riesci a scansionare? <a href="https://store.supercell.com/brawlstars?voucher=e39de789-f6ff-49a1-ab66-00ff19bdeca7" target="_blank" rel="noopener noreferrer">Ecco il link</a></p>
-                        </div>
-                        <div class="instant-reward-box">
-                            <span class="media-caption">Ottieni subito</span>
-                            <img src="./img/blackfriday/immediata-brawl-stars.png" alt="Ricompensa immediata Brawl Stars" class="instant-reward-img">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Fascia 2: Possibili ricompense Creator -->
-                <div class="creator-section">
-                    <div class="creator-header">
-                        <span class="section-badge badge-creator">Possibili Ricompense Creator</span>
-                        <p class="creator-desc">Anteprima dei premi extra che potrò distribuire</p>
-                    </div>
-                    <img src="./img/blackfriday/creator-brawl-stars.png" alt="Possibili ricompense creator Brawl Stars" class="creator-preview-img">
-                </div>
-            </div>
-
-            <!-- 3. CLASH OF CLANS -->
-            <div class="game-card">
-                <h2 class="game-title">Clash of Clans</h2>
-
-                <!-- Fascia 1: QR + Ricompensa immediata -->
-                <div class="instant-section">
-                    <span class="section-badge badge-instant">Ricompensa Immediata</span>
-                    <div class="instant-row">
-                        <div class="qr-box">
-                            <span class="media-caption">Scansiona il QR</span>
-                            <img src="./img/blackfriday/qr-clash-of-clans.png" alt="QR Code Clash of Clans" class="qr-img">
-                            <p class="qr-fallback">Non riesci a scansionare? <a href="https://store.supercell.com/clashofclans?voucher=883410c6-84ef-4373-b0b8-d82891e2ff2a" target="_blank" rel="noopener noreferrer">Ecco il link</a></p>
-                        </div>
-                        <div class="instant-reward-box">
-                            <span class="media-caption">Ottieni subito</span>
-                            <img src="./img/blackfriday/immediata-clash-of-clans.png" alt="Ricompensa immediata Clash of Clans" class="instant-reward-img">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Fascia 2: Possibili ricompense Creator -->
-                <div class="creator-section">
-                    <div class="creator-header">
-                        <span class="section-badge badge-creator">Possibili Ricompense Creator</span>
-                        <p class="creator-desc">Anteprima dei premi extra che potrò distribuire</p>
-                    </div>
-                    <img src="./img/blackfriday/creator-clash-of-clans.png" alt="Possibili ricompense creator Clash of Clans" class="creator-preview-img">
-                </div>
-            </div>
-
-            <!-- 4. HAY DAY -->
-            <div class="game-card">
-                <h2 class="game-title">Hay Day</h2>
-
-                <!-- Fascia 1: QR + Ricompensa immediata -->
-                <div class="instant-section">
-                    <span class="section-badge badge-instant">Ricompensa Immediata</span>
-                    <div class="instant-row">
-                        <div class="qr-box">
-                            <span class="media-caption">Scansiona il QR</span>
-                            <img src="./img/blackfriday/qr-hay-day.png" alt="QR Code Hay Day" class="qr-img">
-                            <p class="qr-fallback">Non riesci a scansionare? <a href="https://store.supercell.com/hayday?voucher=3cadef87-e02b-45f1-932d-d6f6c11488bd" target="_blank" rel="noopener noreferrer">Ecco il link</a></p>
-                        </div>
-                        <div class="instant-reward-box">
-                            <span class="media-caption">Ottieni subito</span>
-                            <img src="./img/blackfriday/immediata-hay-day.png" alt="Ricompensa immediata Hay Day" class="instant-reward-img">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Fascia 2: Possibili ricompense Creator -->
-                <div class="creator-section">
-                    <div class="creator-header">
-                        <span class="section-badge badge-creator">Possibili Ricompense Creator</span>
-                        <p class="creator-desc">Anteprima dei premi extra che potrò distribuire</p>
-                    </div>
-                    <img src="./img/blackfriday/creator-hay-day.png" alt="Possibili ricompense creator Hay Day" class="creator-preview-img">
-                </div>
-            </div>
-        </div>
-
-        <!-- Slot speciale Brawl Stars Extra -->
-        <div class="extra-slot">
-            <div class="extra-header">
-                <h2 class="game-title">Brawl Stars Extra</h2>
-                <p class="extra-deadline">Disponibile fino alle ore 10:00 del 29 Novembre 2026</p>
-            </div>
-            <div class="extra-panel">
-                <span class="section-badge badge-special">QR Code Speciale</span>
-                <div class="extra-row">
-                    <div class="qr-box">
-                        <span class="media-caption">Scansiona il QR</span>
-                        <img src="./img/blackfriday/qr-brawl-stars-extra.png" alt="QR Code Speciale Brawl Stars Extra" class="qr-img">
-                        <p class="qr-fallback">Non riesci a scansionare? <a href="https://link.brawlstars.com/voucher/d92a092f-0727-4268-8b5b-532a8f2a31a8" target="_blank" rel="noopener noreferrer">Ecco il link</a></p>
-                    </div>
-                    <div class="instant-reward-box">
-                        <span class="media-caption">Ottieni subito</span>
-                        <img src="./img/blackfriday/immediata-brawl-stars-extra.png" alt="Anteprima ricompensa Brawl Stars Extra" class="instant-reward-img">
-                    </div>
+                <div class="card-actions">
+                    <a href="./ContentCreator.html" class="btn-home">Scopri i Minigiochi</a>
+                    <a href="./index.html" class="btn-home">Torna ai Progetti</a>
                 </div>
             </div>
         </div>
@@ -626,7 +319,7 @@
     <footer>
         <p>Sviluppato da <a href="https://linktr.ee/lucatodisco">Luca Todisco - Trusted Creator Supercell</a></p>
         <p>Questo materiale non è ufficiale e non è sponsorizzato da Supercell. Per ulteriori informazioni, consultare la <a href="https://supercell.com/en/fan-content-policy/it/">Politica sui Contenuti dei fan di Supercell</a></p>
-        <p>Ultimo aggiornamento: Novembre 2026</p>
+        <p>Ultimo aggiornamento: Dicembre 2026</p>
     </footer>
 
 </body>
