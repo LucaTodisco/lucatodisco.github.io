@@ -166,6 +166,7 @@ const italianWords = [
   "Principino",
   "Ronin",
   "Gigante Sgherro"
+  "Re Barbaro"
 ];
 
 const englishWords = [
@@ -292,6 +293,7 @@ const englishWords = [
   "Little Prince",
   "Ronin",
   "Minion Giant"
+  "Barbarian King"
 ];
 
 let currentLanguage = "italian";
