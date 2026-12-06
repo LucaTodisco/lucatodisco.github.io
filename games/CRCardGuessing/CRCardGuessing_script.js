@@ -165,7 +165,7 @@ const italianWords = [
   "Nihil",
   "Principino",
   "Ronin",
-  "Gigante Sgherro"
+  "Gigante Sgherro",
   "Re Barbaro"
 ];
 
@@ -292,7 +292,7 @@ const englishWords = [
   "Void",
   "Little Prince",
   "Ronin",
-  "Minion Giant"
+  "Minion Giant",
   "Barbarian King"
 ];
 
