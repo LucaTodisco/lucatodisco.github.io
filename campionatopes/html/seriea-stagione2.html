@@ -8,14 +8,29 @@
 </head>
 <body>
 
-  <h1>Serie A - Stagione 2</h1>
+  <header class="testata">
+    <div class="testata-interno">
+      <img id="logo-competizione" class="testata-logo" alt="">
+      <div class="testata-testi">
+        <h1 id="titolo">Serie A</h1>
+        <div id="sottotitolo" class="testata-sotto"></div>
+      </div>
+      <div id="stato-giornata" class="testata-stato"></div>
+    </div>
+    <nav class="schede" aria-label="Sezioni">
+      <a href="#classifica" data-scheda="classifica">Classifica</a>
+      <a href="#risultati" data-scheda="risultati">Risultati</a>
+      <a href="#marcatori" data-scheda="marcatori">Marcatori</a>
+      <a href="#andamento" data-scheda="andamento">Andamento</a>
+      <a href="#squadre" data-scheda="squadre">Squadre</a>
+    </nav>
+  </header>
 
-  <h2>Classifica</h2>
-  <div id="classifica-container"></div>
+  <main id="contenuto" class="contenuto"></main>
 
-  <h2>Calendario</h2>
-  <div id="calendario"></div>
+  <footer class="piede">Campionato PES 6 · aggiornato alla <span id="piede-giornata"></span></footer>
 
+  <script src="dati.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
