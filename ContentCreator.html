@@ -3,155 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Content Creator - Minigiochi</title>
-    <style>
-        /* Reset base e layout a tutta altezza per il footer sticky */
-        html, body {
-            height: 100%;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
-            color: #2d3748;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Contenitore principale che spinge il footer in basso */
-        .main-content {
-            flex: 1;
-            max-width: 900px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 50px 20px;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        /* Stile del titolo in alto */
-        h1 {
-            text-align: center;
-            margin-bottom: 50px;
-            font-size: 38px;
-            color: #1a202c;
-            letter-spacing: -1px;
-        }
-
-        /* Contenitore dei bottoni con Flexbox */
-        .button-container {
-            display: flex;
-            gap: 30px;
-            justify-content: center;
-        }
-
-        /* Stile base per entrambi i bottoni */
-        .btn {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 25px 20px;
-            text-decoration: none;
-            border-radius: 16px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            text-align: center;
-            min-height: 130px;
-            box-sizing: border-box;
-        }
-
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Stile bottone Clasherdle (Blu sfumato) */
-        .btn-clasherdle {
-            background: linear-gradient(135deg, #1b88e6 0%, #115da1 100%);
-            color: white;
-        }
-
-        /* Stile bottone Card Guessing (Blu sfumato) */
-        .btn-guessing {
-            background: linear-gradient(135deg, #1b88e6 0%, #115da1 100%);
-            color: white;
-        }
-
-        /* Tipografia interna ai bottoni */
-        .btn-title {
-            font-size: 20px;
-            font-weight: bold;
-        }
-
-        /* Stile del Footer */
-        footer {
-            background-color: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(5px);
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-            color: #4a5568;
-            border-top: 1px solid #cbd5e1;
-        }
-
-        footer p {
-            margin: 6px 0;
-            line-height: 1.5;
-        }
-
-        footer a {
-            color: #007bff;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Ottimizzazione per schermi piccoli (Smartphone) */
-        @media (max-width: 600px) {
-            .button-container {
-                flex-direction: column;
-            }
-            h1 {
-                font-size: 30px;
-                margin-bottom: 30px;
-            }
-        }
-    </style>
+    <title>Content Creator - Luca Todisco</title>
+    <meta name="description" content="I minigiochi di Clash Royale di Luca Todisco: Clasherdle Italiano e Card Guessing.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Content Creator - Luca Todisco">
+    <meta property="og:description" content="I minigiochi di Clash Royale di Luca Todisco: Clasherdle Italiano e Card Guessing.">
+    <meta property="og:url" content="https://lucatodisco.github.io/ContentCreator.html">
+    <meta property="og:image" content="https://lucatodisco.github.io/img/general/anteprima.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="./img/general/favicon.png">
+    <link rel="apple-touch-icon" href="./img/general/icona-telefono.png">
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
 
-    <!-- Contenitore principale -->
-    <div class="main-content">
-        <h1>I Miei Minigiochi</h1>
+    <nav class="barra" aria-label="Navigazione">
+        <a href="./index.html" class="btn-piccolo secondario">&larr; Home</a>
+        <a href="./index.html" class="barra-marchio"><img src="./img/general/LogoFinal.png" alt="">Luca Todisco</a>
+    </nav>
 
-        <!-- Contenitore dei bottoni -->
+    <main class="contenuto">
+        <div class="header">
+            <div class="title-row">
+                <img src="./img/general/LogoFinal.png" alt="Logo Luca Todisco" class="site-logo">
+                <h1>Content Creator</h1>
+            </div>
+            <p>I Miei Minigiochi</p>
+        </div>
+
         <div class="button-container">
-            <!-- Bottone Sinistra: Clasherdle -->
-            <a href="./games/ClasherdleItaliano.html" class="btn btn-clasherdle">
+            <a href="./games/ClasherdleItaliano.html" class="btn">
+                <span class="anteprima anteprima-carte">
+                    <img src="./games/img/carte/Card_Golem.webp" alt="">
+                    <img src="./games/img/carte/Card_BarbarianKing.webp" alt="">
+                    <img src="./games/img/carte/Card_Princess.webp" alt="">
+                </span>
                 <span class="btn-title">Clasherdle Italiano</span>
+                <span class="btn-subtitle">Trova la carta segreta in 5 tentativi</span>
             </a>
-
-            <!-- Bottone Destra: Card Guessing -->
-            <a href="./games/CRCardGuessing.html" class="btn btn-guessing">
+            <a href="./games/CRCardGuessing.html" class="btn btn-alt">
+                <span class="anteprima anteprima-lettere">
+                    <img src="./games/CRCardGuessing/img_supercell/letter_g.png" alt="">
+                    <img src="./games/CRCardGuessing/img_supercell/blank.png" alt="">
+                    <img src="./games/CRCardGuessing/img_supercell/letter_l.png" alt="">
+                    <img src="./games/CRCardGuessing/img_supercell/blank.png" alt="">
+                </span>
                 <span class="btn-title">Clash Royale Card Guessing</span>
+                <span class="btn-subtitle">Indovina la carta scoprendo le lettere</span>
             </a>
         </div>
-    </div>
+    </main>
 
-    <!-- Footer con il testo richiesto -->
     <footer>
         <p>Sviluppato da <a href="https://linktr.ee/lucatodisco">Luca Todisco - Trusted Creator Supercell</a></p>
         <p>Questo materiale non è ufficiale e non è sponsorizzato da Supercell. Per ulteriori informazioni, consultare la <a href="https://supercell.com/en/fan-content-policy/it/">Politica sui Contenuti dei fan di Supercell</a></p>
-        <p>Ultimo aggiornamento: Agosto 2026</p>
+        <p>Ultimo aggiornamento: Dicembre 2026</p>
     </footer>
 
 </body>
