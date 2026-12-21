@@ -1,0 +1,364 @@
+/* ==========================================================
+   STILE UNICO DEL SITO (tranne campionatopes, che ha il suo)
+   Per cambiare un colore ovunque basta modificarlo qui sotto.
+   ========================================================== */
+@font-face {
+    font-family: 'Supercell Magic';
+    src: url('../font/Supercell-Magic.ttf') format('truetype');
+    font-display: swap;
+}
+
+:root {
+    --sfondo: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+    --colore-base: #e9eef4;
+    --titolo: #1a202c;
+    --testo: #2d3748;
+    --testo-chiaro: #5a6779;
+    --blu: #007bff;
+    --blu-link: #0062cc;
+    --blu-scuro: #0056b3;
+    --pannello: #ffffff;
+    --riquadro: #f0f4f8;
+    --bordo: #cbd5e1;
+    --footer: rgba(255, 255, 255, 0.7);
+    --verde: #1e7e34;
+    --rosso: #c82333;
+    --ombra: 0 10px 20px rgba(0, 123, 255, 0.15);
+    --ombra-forte: 0 15px 25px rgba(0, 123, 255, 0.25);
+    --raggio: 16px;
+}
+
+/* Versione scura, usata dalla pagina Black Friday */
+body.scuro {
+    --sfondo: linear-gradient(135deg, #11151c 0%, #0a0c10 100%);
+    --colore-base: #0c0f14;
+    --titolo: #ffffff;
+    --testo: #f8fafc;
+    --testo-chiaro: #a3b1c4;
+    --blu-link: #e2e8f0;
+    --pannello: #161b24;
+    --riquadro: #0e1117;
+    --bordo: rgba(255, 255, 255, 0.16);
+    --footer: #11151c;
+    --ombra: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--testo);
+    background: var(--sfondo) var(--colore-base);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid #ffb020;
+    outline-offset: 3px;
+}
+
+/* ---------- Barra in alto ---------- */
+.barra {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.barra-marchio {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--titolo);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.barra-marchio img { width: 34px; height: 34px; object-fit: contain; }
+
+/* ---------- Contenuto centrale ---------- */
+.contenuto {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contenuto.gioco { justify-content: flex-start; }
+
+.header { text-align: center; margin-bottom: 50px; }
+.gioco .header { margin-bottom: 28px; }
+
+.title-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.site-logo { width: 56px; height: 56px; object-fit: contain; }
+
+.header h1 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    color: var(--titolo);
+}
+
+.gioco .header h1 {
+    margin-bottom: 10px;
+    font-family: 'Supercell Magic', 'Segoe UI', Arial, sans-serif;
+    font-size: 40px;
+    font-weight: normal;
+    letter-spacing: 0;
+}
+
+.header p { margin: 0; font-size: 22px; font-weight: 300; color: var(--testo-chiaro); }
+.gioco .header p { font-size: 17px; font-weight: 400; line-height: 1.5; }
+
+/* ---------- Bottoni grandi (home e minigiochi) ---------- */
+.button-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+
+.btn {
+    flex: 1;
+    min-width: 240px;
+    min-height: 130px;
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    border-radius: var(--raggio);
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    box-shadow: var(--ombra);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover { transform: translateY(-5px); box-shadow: var(--ombra-forte); }
+.btn-alt { background: linear-gradient(135deg, #006ee6 0%, #004494 100%); }
+
+.btn-title { font-size: 22px; font-weight: bold; }
+.btn-subtitle { margin-top: 8px; font-size: 15px; line-height: 1.45; }
+
+/* Immagini sopra il titolo nei bottoni dei giochi */
+.anteprima { height: 118px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; }
+.anteprima img { transition: transform 0.3s ease; }
+
+.anteprima-carte img { width: 74px; height: auto; margin: 0 -9px; }
+.anteprima-carte img:nth-child(1) { transform: rotate(-10deg) translateY(5px); }
+.anteprima-carte img:nth-child(2) { position: relative; z-index: 1; transform: scale(1.08); }
+.anteprima-carte img:nth-child(3) { transform: rotate(10deg) translateY(5px); }
+
+.anteprima-lettere { gap: 8px; }
+.anteprima-lettere img { width: 54px; height: 54px; padding: 6px; background: #ffffff; border-radius: 10px; }
+
+/* ---------- Pannelli e bottoni piccoli ---------- */
+.pannello {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--pannello);
+    border-radius: var(--raggio);
+    box-shadow: var(--ombra);
+}
+
+.pannello-largo { max-width: none; }
+
+.bottoni { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.btn-piccolo {
+    padding: 12px 20px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0071eb 0%, #0056b3 100%);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-piccolo:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--ombra); }
+
+.btn-piccolo.secondario {
+    color: var(--blu-link);
+    background: var(--pannello);
+    border-color: var(--bordo);
+}
+
+.btn-piccolo:disabled { color: #5a6779; background: #d5dce5; cursor: not-allowed; }
+
+/* ---------- Black Friday ---------- */
+.concluso { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.concluso h2 { margin: 0; font-size: 26px; line-height: 1.3; color: var(--titolo); }
+.concluso p { margin: 0; max-width: 580px; font-size: 16px; line-height: 1.6; color: var(--testo-chiaro); }
+
+.etichetta { padding: 5px 14px; font-size: 14px; font-weight: 700; border-radius: 999px; background: rgba(226, 232, 240, 0.14); }
+
+.concluso .prossimo { width: 100%; padding: 16px 20px; background: var(--riquadro); border-radius: 12px; color: var(--testo); }
+
+/* ---------- Clasherdle ---------- */
+.riga-input { position: relative; margin-bottom: 14px; }
+
+#guess-input {
+    width: 100%;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 17px;
+    color: var(--titolo);
+    background: var(--riquadro);
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+}
+
+#guess-input::placeholder { color: var(--testo-chiaro); }
+
+#suggestions-list {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    max-height: 280px;
+    overflow-y: auto;
+    background: var(--pannello);
+    border: 1px solid var(--bordo);
+    border-radius: 10px;
+    box-shadow: 0 15px 30px rgba(26, 32, 44, 0.2);
+}
+
+#suggestions-list div { display: flex; align-items: center; padding: 8px 14px; cursor: pointer; }
+#suggestions-list div:hover { background: var(--riquadro); }
+
+.stato { margin: 20px 0 0; text-align: center; }
+#hint { min-height: 1.5em; margin: 8px 0 18px; font-size: 18px; font-weight: 700; text-align: center; color: var(--titolo); }
+
+.storico-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 8px;
+    animation: comparsa 0.3s ease-out;
+}
+
+.box-attributo {
+    padding: 10px 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #ffffff;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.box-nome-carta { color: var(--titolo); background: var(--riquadro); }
+.corretto { background: var(--verde); }
+.sbagliato { background: var(--rosso); }
+
+.nota { margin: 24px 0 0; font-size: 15px; line-height: 1.5; text-align: center; color: var(--testo-chiaro); }
+
+/* ---------- Card Guessing ---------- */
+#word-images {
+    min-height: 210px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+#word-images > div { display: flex; justify-content: center; gap: 2px; }
+
+#word-images span {
+    font-family: 'Supercell Magic', Arial, sans-serif;
+    font-size: clamp(15px, 4.5vw, 40px);
+    color: #000000;
+}
+
+.letter-image {
+    width: clamp(14px, 5.6vw, 58px);
+    height: clamp(14px, 5.6vw, 58px);
+    object-fit: contain;
+    transition: transform 0.1s ease;
+}
+
+.hidden-letter { cursor: pointer; }
+.hidden-letter:hover { transform: translateY(-3px); }
+.reveal-anim { animation: comparsa 0.3s ease-out; }
+
+@keyframes comparsa {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--testo-chiaro);
+    background: var(--footer);
+    border-top: 1px solid var(--bordo);
+}
+
+footer p { margin: 6px auto; max-width: 860px; }
+footer a { color: var(--blu-link); font-weight: bold; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+body.scuro footer a { text-decoration: underline; }
+
+/* ---------- Smartphone ---------- */
+@media (max-width: 600px) {
+    .contenuto { padding: 32px 16px; }
+    .barra { padding: 16px 16px 0; }
+    .header { margin-bottom: 34px; }
+    .header h1 { font-size: 36px; }
+    .header p { font-size: 20px; }
+    .gioco .header h1 { font-size: 28px; }
+    .gioco .header p { font-size: 16px; }
+    .title-row { gap: 12px; }
+    .site-logo { width: 42px; height: 42px; }
+    .button-container { flex-direction: column; gap: 20px; }
+    .btn { flex: none; }
+    .pannello { padding: 18px 12px; }
+    .bottoni .btn-piccolo { flex: 1 1 40%; }
+    #word-images { min-height: 130px; }
+    /* Nome della carta su una riga, i 5 indizi sotto */
+    .storico-grid { grid-template-columns: 0.7fr 1fr 1.35fr 0.8fr 0.8fr; gap: 4px; margin-bottom: 14px; }
+    .box-attributo { font-size: 11px; letter-spacing: -0.2px; padding: 8px 1px; border-radius: 8px; }
+    .box-nome-carta { grid-column: 1 / -1; flex-direction: row; gap: 10px; padding: 6px; font-size: 16px; letter-spacing: 0; }
+    .box-nome-carta img { width: 30px !important; margin: 0 !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
