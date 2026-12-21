@@ -1,374 +1,280 @@
-@font-face {
-  font-family: 'DINNextMedium';
-  src: url('../fonts/DINNextW1G-Medium.otf');
+@font-face { font-family: 'DINNextRegular'; src: url('../fonts/DINNextW1G-Regular.otf'); }
+@font-face { font-family: 'DINNextMedium';  src: url('../fonts/DINNextW1G-Medium.otf'); }
+@font-face { font-family: 'DINNextBold';    src: url('../fonts/DINNextW1G-Bold.otf'); }
+
+:root {
+  --blu: #171D8D;
+  --blu-scuro: #0f1366;
+  --blu-chiaro: #e8e9f6;
+  --grigio: #f0f0f0;
+  --bordo: #e0e0e0;
+  --testo: #333;
+  --testo-2: #6b6b6b;
+  --verde: #1f9d55;
+  --giallo: #e0a800;
+  --rosso: #d63031;
+  --ombra: 0 2px 5px rgba(0,0,0,0.1);
+  --raggio: 6px;
 }
-@font-face {
-  font-family: 'DINNextRegular';
-  src: url('../fonts/DINNextW1G-Regular.otf');
-}
+
+* { box-sizing: border-box; }
 
 body {
   font-family: 'DINNextRegular', sans-serif;
-  background: #fff;
+  background: #f6f6f9;
   margin: 0;
-  padding: 0;
-  color: #333;
+  color: var(--testo);
 }
 
-/* === Titoli === */
-h1, h2 {
-  text-align: center;
-  font-family: 'DINNextMedium';
-}
-
-h1 {
-  font-size: 2.5em;
-  color: #333;
-  margin-top: 30px;
-}
-
-h2 {
-  font-size: 2em;
-  color: #171D8D;
-  margin-top: 40px;
-  margin-bottom: 15px;
-}
-
-/* === Contenitori Principali === */
-#calendario, #classifica-container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 20px;
-}
+a { color: inherit; }
 
 /* =========================================
-   SEZIONE CLASSIFICA
+   TESTATA E SCHEDE
 ========================================= */
-.tabella-classifica {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  border-radius: 6px;
-  /* overflow: hidden permette al border-radius di applicarsi anche agli angoli della tabella */
-  overflow: hidden; 
-  margin-bottom: 20px;
+.testata { background: var(--blu); color: #fff; position: sticky; top: 0; z-index: 10; box-shadow: var(--ombra); }
+.testata-interno { max-width: 960px; margin: 0 auto; padding: 14px 20px 10px; display: flex; align-items: center; gap: 14px; }
+.testata-logo { width: 48px; height: 48px; object-fit: contain; background: #fff; border-radius: 50%; padding: 5px; }
+.testata-testi h1 { font-family: 'DINNextBold'; font-size: 1.7em; margin: 0; line-height: 1; }
+.testata-sotto { font-family: 'DINNextMedium'; opacity: .8; margin-top: 3px; }
+.testata-stato { margin-left: auto; text-align: right; font-family: 'DINNextMedium'; font-size: .95em; opacity: .9; }
+
+.schede { max-width: 960px; margin: 0 auto; padding: 0 12px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.schede::-webkit-scrollbar { display: none; }
+.schede a {
+  font-family: 'DINNextMedium'; text-decoration: none; color: rgba(255,255,255,.75);
+  padding: 10px 12px 9px; border-bottom: 3px solid transparent; white-space: nowrap;
+}
+.schede a:hover { color: #fff; }
+.schede a.attiva { color: #fff; border-bottom-color: #fff; }
+
+.contenuto { max-width: 960px; margin: 0 auto; padding: 24px 20px 40px; }
+
+h2.sezione {
+  font-family: 'DINNextMedium'; color: var(--blu); font-size: 1.5em;
+  margin: 28px 0 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+h2.sezione:first-child { margin-top: 0; }
+.sezione .extra { margin-left: auto; font-family: 'DINNextRegular'; font-size: .6em; color: var(--testo-2); display: flex; align-items: center; gap: 8px; }
+
+select {
+  font-family: 'DINNextMedium'; font-size: 1rem; color: var(--blu);
+  border: 1px solid var(--bordo); background: #fff; border-radius: var(--raggio); padding: 6px 10px;
 }
 
-.tabella-classifica th, 
-.tabella-classifica td {
-  padding: 12px 10px;
-  text-align: center;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.tabella-classifica th {
-  background-color: #171D8D;
-  color: white;
-  font-family: 'DINNextMedium';
-  font-size: 1.1em;
-}
-
-.tabella-classifica tr:last-child td {
-  border-bottom: none;
-}
-
-.tabella-classifica tr:hover {
-  background-color: #f0f0f0;
-}
-
-.text-left {
-  text-align: left !important;
-}
-
-.text-left-flex {
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.classifica-logo {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
-}
-
-.classifica-nome {
-  font-family: 'DINNextMedium';
-  color: #333;
-}
-
-/* Evidenzia la prima posizione o la "zona coppe" (opzionale) */
-.tabella-classifica tbody tr:nth-child(1) td:first-child {
-  color: #171D8D;
-  font-family: 'DINNextMedium';
-  font-size: 1.2em;
-}
+.scheda-card { background: #fff; border-radius: var(--raggio); box-shadow: var(--ombra); overflow: hidden; }
 
 /* =========================================
-   SEZIONE CALENDARIO
+   PROSSIMA GIORNATA
 ========================================= */
-.giornata {
-  margin-bottom: 30px;
+.prossima { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.prossima-partita {
+  position: relative; border-radius: var(--raggio); overflow: hidden; box-shadow: var(--ombra);
+  background-size: cover; background-position: center; min-height: 120px; color: #fff;
+  text-decoration: none; display: block; transition: transform .2s;
 }
-
-/* Intestazione della giornata */
-.anteprima-giornata {
-  background-color: #f0f0f0;
-  font-family: 'DINNextMedium';
-  text-align: center;
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.anteprima-giornata:hover {
-  background-color: #e0e0e0;
-}
-
-.risultato-linea {
-  margin: 4px 0;
-  font-size: 1.1em;
-}
-
-/* Giornata aperta: mostra il contenuto */
-.giornata.aperta .contenuto-giornata {
-  display: block;
-}
-
-.contenuto-giornata {
-  display: none;
-}
-
-/* Partita */
-.partita {
-  background: white;
-  margin: 15px 0;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  cursor: pointer;
-  border: none;
-  transition: transform 0.2s ease-in-out;
-}
-
-.partita:hover {
-  transform: scale(1.02); /* Leggermente ridotto rispetto a 1.05 per maggiore eleganza */
-}
-
-/* Titolo della partita */
-.titolo-partita {
-  display: flex;
-  height: 60px;
-  font-size: 1.4em;
-  font-family: 'DINNextMedium';
-  color: white;
-  text-align: center;
-}
-
-.logo-blocco {
-  width: 80px;
-  background: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.logo-squadra {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-  padding: 5px;
-}
-
-.nome-squadra {
-  flex: 1;
-  background-color: #171D8D;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.punteggio {
-  width: 100px;
-  background: white;
-  color: #171D8D;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Dettagli Partita */
-.dettagli {
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  overflow: hidden;
-}
-
-.dettagli .overlay {
-  background-color: rgba(255, 255, 255, 0.4);
-  padding: 15px;
-  position: relative;
-  z-index: 2;
-}
-
-.partita.aperta .dettagli {
-  display: block;
-}
-
-.dettagli::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: rgba(255,255,255,0.4);
-  z-index: 1;
-}
-
-/* Marcatori */
-.marcatori {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  position: relative;
-  z-index: 2;
-}
-
-.marcatore {
-  flex: 1;
-  font-family: 'DINNextRegular';
-  font-size: 1em;
-  color: #171D8D;
-  padding: 0 10px;
-  text-align: center;
-  font-weight: bold;
-}
-
-.marcatore.casa {
-  text-align: left;
-}
-.marcatore.ospite {
-  text-align: right;
-}
-
-/* Divise e pallone */
-.divise {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 15px 0;
-  position: relative;
-  z-index: 2;
-}
-
-.divisa {
-  width: 80px;
-  height: 80px;
-  object-fit: contain;
-  margin: 0 15px;
-}
-
-.pallone {
-  width: 50px;
-  height: 50px;
-  object-fit: contain;
-}
-
-/* Note */
-.note {
-  font-style: italic;
-  color: #171D8D;
-  text-align: center;
-  position: relative;
-  z-index: 2;
-  font-family: 'DINNextMedium';
-}
+.prossima-partita:hover { transform: translateY(-2px); }
+.prossima-partita::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,19,102,.35), rgba(15,19,102,.85)); }
+.prossima-dentro { position: relative; padding: 12px 14px; height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.prossima-squadre { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.prossima-squadra { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 40%; font-family: 'DINNextMedium'; text-align: center; }
+.prossima-squadra img { width: 42px; height: 42px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.prossima-vs { font-family: 'DINNextBold'; font-size: 1.3em; white-space: nowrap; flex: none; }
+.prossima-stadio { font-size: .85em; opacity: .9; }
+.prossima-meteo { display: inline-block; margin-top: 4px; font-size: .85em; background: rgba(255,255,255,.2); padding: 1px 8px; border-radius: 10px; }
+.prossima-giocata .prossima-vs { background: #fff; color: var(--blu); padding: 2px 10px; border-radius: 4px; }
 
 /* =========================================
-   RESPONSIVO (Mobile)
+   CLASSIFICA
+========================================= */
+.tabella { width: 100%; border-collapse: collapse; background: #fff; }
+.tabella th, .tabella td { padding: 10px 8px; text-align: center; border-bottom: 1px solid var(--bordo); }
+.tabella th { background: var(--blu); color: #fff; font-family: 'DINNextMedium'; font-size: 1em; font-weight: normal; }
+.tabella tr:last-child td { border-bottom: none; }
+.tabella tbody tr:hover { background: #f7f7fb; }
+.tabella .sx { text-align: left; }
+.tabella .pti { font-family: 'DINNextBold'; color: var(--blu); font-size: 1.1em; }
+.tabella .pos { font-family: 'DINNextMedium'; width: 36px; }
+.tabella tbody tr:first-child .pos { color: var(--blu); font-size: 1.2em; }
+
+.cella-squadra { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.cella-squadra img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+.cella-squadra span { font-family: 'DINNextMedium'; }
+.cella-squadra:hover span { color: var(--blu); text-decoration: underline; }
+
+.var { width: 30px; font-size: .8em; font-family: 'DINNextMedium'; }
+.var.su { color: var(--verde); }
+.var.giu { color: var(--rosso); }
+.var.ugu { color: #bbb; }
+
+.forma { display: inline-flex; gap: 3px; }
+.forma span {
+  width: 20px; height: 20px; border-radius: 4px; color: #fff; font-family: 'DINNextBold';
+  font-size: .72em; display: inline-flex; align-items: center; justify-content: center;
+}
+.forma .V { background: var(--verde); }
+.forma .N { background: #9aa0a6; }
+.forma .P { background: var(--rosso); }
+.forma .vuoto { background: #eee; }
+
+.legenda { font-size: .85em; color: var(--testo-2); margin-top: 8px; }
+
+/* =========================================
+   RISULTATI (calendario)
+========================================= */
+.selettore-giornate { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.selettore-giornate button {
+  font-family: 'DINNextMedium'; font-size: .95em; min-width: 38px; padding: 6px 8px; cursor: pointer;
+  border: 1px solid var(--bordo); background: #fff; color: var(--blu); border-radius: var(--raggio);
+}
+.selettore-giornate button.dagiocare { color: #999; }
+.selettore-giornate button.attivo { background: var(--blu); color: #fff; border-color: var(--blu); }
+
+.giornata-titolo { font-family: 'DINNextMedium'; text-align: center; color: var(--blu); font-size: 1.2em; margin: 0 0 6px; }
+
+.partita { background: #fff; margin: 12px 0; box-shadow: var(--ombra); cursor: pointer; transition: transform .2s; border-radius: 2px; overflow: hidden; }
+.partita:hover { transform: scale(1.015); }
+.titolo-partita { display: flex; height: 60px; font-size: 1.4em; font-family: 'DINNextMedium'; }
+.logo-blocco { width: 80px; background: #fff; display: flex; justify-content: center; align-items: center; }
+.logo-squadra { width: 40px; height: 40px; object-fit: contain; }
+.nome-squadra { flex: 1; background: var(--blu); color: #fff; display: flex; justify-content: center; align-items: center; min-width: 0; }
+.punteggio { width: 100px; background: #fff; color: var(--blu); display: flex; justify-content: center; align-items: center; font-family: 'DINNextBold'; }
+.partita.da-giocare .punteggio { color: #aaa; font-family: 'DINNextMedium'; font-size: .8em; }
+
+.dettagli { position: relative; background-size: cover; background-position: center; display: none; }
+.partita.aperta .dettagli { display: block; }
+.dettagli::before { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,0.45); }
+.overlay { position: relative; padding: 15px; }
+.marcatori { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.marcatore { flex: 1; color: var(--blu); padding: 0 10px; font-family: 'DINNextBold'; line-height: 1.5; }
+.marcatore.casa { text-align: left; }
+.marcatore.ospite { text-align: right; }
+.divise { display: flex; justify-content: center; align-items: center; margin: 10px 0; }
+.divisa { width: 80px; height: 80px; object-fit: contain; margin: 0 15px; }
+.pallone { width: 50px; height: 50px; object-fit: contain; }
+.note { font-style: italic; color: var(--blu); text-align: center; font-family: 'DINNextMedium'; }
+
+/* =========================================
+   MARCATORI
+========================================= */
+.podio { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.podio-card { background: #fff; border-radius: var(--raggio); box-shadow: var(--ombra); padding: 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; border-top: 4px solid var(--blu); }
+.podio-card img { width: 40px; height: 40px; object-fit: contain; }
+.podio-nome { font-family: 'DINNextMedium'; font-size: 1.1em; }
+.podio-squadra { font-size: .85em; color: var(--testo-2); }
+.podio-gol { margin-left: auto; font-family: 'DINNextBold'; font-size: 2em; color: var(--blu); }
+.barra { height: 8px; background: var(--blu-chiaro); border-radius: 4px; overflow: hidden; min-width: 60px; }
+.barra div { height: 100%; background: var(--blu); }
+.minuti { font-size: .8em; color: var(--testo-2); }
+
+/* =========================================
+   ANDAMENTO
+========================================= */
+.grafico-box { background: #fff; border-radius: var(--raggio); box-shadow: var(--ombra); padding: 14px 10px 6px; }
+.grafico svg { width: 100%; height: auto; display: block; }
+.grafico .linea { fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; transition: opacity .2s, stroke-width .2s; }
+.grafico .punto { transition: opacity .2s; }
+.grafico.filtro .serie { opacity: .12; }
+.grafico.filtro .serie.evidenziata { opacity: 1; }
+.grafico.filtro .serie.evidenziata .linea { stroke-width: 4.5; }
+.grafico text { font-family: 'DINNextRegular'; fill: #888; font-size: 12px; }
+.chip-squadre { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip-squadre button {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--bordo); background: #fff;
+  border-radius: 16px; padding: 4px 10px 4px 5px; cursor: pointer; font-family: 'DINNextMedium'; font-size: .9em; color: var(--testo);
+}
+.chip-squadre button img { width: 20px; height: 20px; object-fit: contain; }
+.chip-squadre button i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.chip-squadre button.attivo { border-color: var(--blu); background: var(--blu-chiaro); }
+
+.griglia-pos td { padding: 6px 4px; font-size: .9em; }
+.griglia-pos .p1 { background: var(--blu); color: #fff; font-family: 'DINNextBold'; }
+.scorri { overflow-x: auto; }
+
+/* =========================================
+   SQUADRE
+========================================= */
+.elenco-squadre { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.elenco-squadre a { background: #fff; border-radius: var(--raggio); box-shadow: var(--ombra); padding: 16px 10px; text-align: center; text-decoration: none; font-family: 'DINNextMedium'; transition: transform .2s; }
+.elenco-squadre a:hover { transform: translateY(-2px); color: var(--blu); }
+.elenco-squadre img { width: 60px; height: 60px; object-fit: contain; display: block; margin: 0 auto 8px; }
+
+.squadra-hero { position: relative; border-radius: var(--raggio); overflow: hidden; background-size: cover; background-position: center; color: #fff; box-shadow: var(--ombra); }
+.squadra-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,19,102,.95) 0%, rgba(23,29,141,.7) 55%, rgba(23,29,141,.35) 100%); }
+.squadra-hero-dentro { position: relative; display: flex; align-items: center; gap: 18px; padding: 22px; flex-wrap: wrap; }
+.squadra-hero img.logo { width: 84px; height: 84px; object-fit: contain; background: #fff; border-radius: 50%; padding: 10px; }
+.squadra-hero h2 { font-family: 'DINNextBold'; font-size: 2.2em; margin: 0; }
+.squadra-hero .stadio { opacity: .9; margin-top: 2px; }
+.squadra-hero .posizione { margin-left: auto; text-align: center; }
+.squadra-hero .posizione b { display: block; font-family: 'DINNextBold'; font-size: 2.6em; line-height: 1; }
+
+.indietro { display: inline-block; margin-bottom: 12px; font-family: 'DINNextMedium'; color: var(--blu); text-decoration: none; }
+
+.numeri { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+.numero { background: #fff; border-radius: var(--raggio); box-shadow: var(--ombra); padding: 12px 14px; }
+.numero small { display: block; color: var(--testo-2); font-size: .85em; }
+.numero b { font-family: 'DINNextBold'; font-size: 1.6em; color: var(--blu); }
+
+.due-colonne { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+
+.lista-partite .riga-partita { display: grid; grid-template-columns: 40px minmax(0,1fr) 64px minmax(0,1fr) 28px; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--bordo); text-decoration: none; }
+.lista-partite .riga-partita:last-child { border-bottom: none; }
+.lista-partite .riga-partita:hover { background: #f7f7fb; }
+.riga-partita .g { font-size: .8em; color: var(--testo-2); }
+.riga-partita .casa { text-align: right; }
+.riga-partita .ris { text-align: center; font-family: 'DINNextBold'; color: var(--blu); background: var(--blu-chiaro); border-radius: 4px; padding: 3px 0; }
+.riga-partita .ris.dg { color: #999; background: #f3f3f3; font-family: 'DINNextMedium'; font-size: .85em; }
+.riga-partita .io { font-family: 'DINNextBold'; }
+.esito { width: 22px; height: 22px; border-radius: 4px; color: #fff; font-family: 'DINNextBold'; font-size: .75em; display: inline-flex; align-items: center; justify-content: center; }
+.esito.V { background: var(--verde); } .esito.N { background: #9aa0a6; } .esito.P { background: var(--rosso); }
+
+.maglie-usate { display: flex; flex-wrap: wrap; gap: 14px; padding: 14px; justify-content: center; }
+.maglie-usate figure { margin: 0; text-align: center; font-size: .85em; color: var(--testo-2); }
+.maglie-usate img { width: 80px; height: 80px; object-fit: contain; display: block; }
+
+.vuoto-msg { padding: 16px; color: var(--testo-2); text-align: center; }
+
+.piede { text-align: center; color: var(--testo-2); font-size: .85em; padding: 0 0 30px; }
+
+/* =========================================
+   RESPONSIVO
 ========================================= */
 @media (max-width: 768px) {
-  
-  /* --- TITOLO PARTITA --- */
-  .titolo-partita {
-    flex-wrap: nowrap; /* Forza tutto su una singola riga */
-    height: 50px;      /* Altezza ridotta per il mobile */
-    font-size: 1rem;
-  }
+  .testata-interno { padding: 10px 14px 6px; gap: 10px; }
+  .testata-logo { width: 38px; height: 38px; }
+  .testata-testi h1 { font-size: 1.3em; }
+  .testata-stato { font-size: .8em; }
+  .contenuto { padding: 16px 10px 30px; }
+  .schede { padding: 0 4px; gap: 0; }
+  .schede a { padding: 9px 8px 8px; font-size: .9em; }
 
-  .logo-blocco {
-    width: 45px; /* Riduciamo lo spazio per il logo */
-  }
+  .prossima { gap: 8px; }
+  .prossima-partita { min-height: 0; }
+  .prossima-dentro { padding: 8px 12px; gap: 6px; }
+  .prossima-squadra { flex-direction: row; justify-content: center; gap: 6px; font-size: .95em; }
+  .prossima-squadra:last-child { flex-direction: row-reverse; }
+  .prossima-squadra img { width: 28px; height: 28px; }
+  .prossima-stadio { font-size: .78em; }
+  .prossima-meteo { margin: 0 0 0 4px; }
+  .prossima-stadio br { display: none; }
 
-  .logo-squadra {
-    width: 28px;
-    height: 28px;
-  }
+  .tabella th, .tabella td { padding: 8px 4px; font-size: .85em; }
+  .tabella .nasc-mobile { display: none; }
+  .cella-squadra { gap: 6px; }
+  .cella-squadra img { width: 20px; height: 20px; }
+  .forma span { width: 15px; height: 15px; font-size: .62em; border-radius: 3px; }
+  .forma { gap: 2px; }
 
-  .punteggio {
-    width: 60px; /* Riduciamo la larghezza del blocco risultato */
-    padding: 0;
-    font-size: 1.1em;
-  }
+  .titolo-partita { height: 50px; font-size: 1rem; }
+  .logo-blocco { width: 45px; }
+  .logo-squadra { width: 28px; height: 28px; }
+  .punteggio { width: 60px; font-size: 1.1em; }
+  .nome-squadra { font-size: .9em; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 50px; text-align: center; }
+  .marcatore { font-size: .85em; padding: 0 5px; }
+  .divisa { width: 60px; height: 60px; margin: 0 8px; }
+  .pallone { width: 35px; height: 35px; }
 
-  .nome-squadra {
-    font-size: 0.9em; /* Carattere leggermente più piccolo */
-    padding: 0 4px;
-    /* Evita che nomi lunghi spacchino il layout stringendolo su 2 righe */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis; 
-  }
-
-  /* --- DETTAGLI APERTI (Marcatori e Divise) --- */
-  .marcatori {
-    flex-direction: row; /* Li mantiene sulla stessa riga come su PC */
-    justify-content: space-between;
-  }
-  
-  .marcatore {
-    font-size: 0.85em; /* Testo leggermente più piccolo per schermi stretti */
-    padding: 0 5px;    /* Riduciamo un po' i margini laterali */
-  }
-
-  .marcatore.casa {
-    text-align: left;
-  }
-  
-  .marcatore.ospite {
-    text-align: right;
-  }
-
-  .divisa {
-    width: 60px; /* Magliette leggermente più piccole */
-    height: 60px;
-    margin: 0 8px;
-  }
-
-  .pallone {
-    width: 35px;
-    height: 35px;
-  }
-
-  /* --- CLASSIFICA (Adattamenti già presenti) --- */
-  .tabella-classifica th, 
-  .tabella-classifica td {
-    padding: 8px 4px;
-    font-size: 0.85em;
-  }
-
-  .classifica-logo {
-    width: 20px;
-    height: 20px;
-  }
-
-  .classifica-nome {
-    font-size: 0.9em;
-  }
-
-  .text-left-flex {
-    gap: 6px;
-  }
-}
+  .due-colonne { grid-template-columns: minmax(0, 1fr); }
+  .squadra-hero h2 { font-size: 1.6em; }
+  .squadra-hero img.logo { width: 64px; height: 64px; }
+  .lista-partite .riga-partita { grid-template-columns: 30px minmax(0,1fr) 54px minmax(0,1fr) 24px; gap: 6px; padding: 8px 6px; font-size: .9em; }
 }
