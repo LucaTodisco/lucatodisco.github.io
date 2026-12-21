@@ -24,7 +24,7 @@
 const STAGIONE = {
   titolo: "Serie A",
   sottotitolo: "Stagione 2",
-  logo: "",   // percorso del logo della competizione dentro img/ (vuoto = nessun logo)
+  logo: "",
   cartella: "stagione2",
   giornateTotali: 22,
   risorse: "../img/",
@@ -111,12 +111,12 @@ const GIORNATE = [
     { casa: "sampdoria", ospite: "parma", gol: [1, 2], marcatoriCasa: ["Roberto 20'"], marcatoriOspite: ["Daniele 33'", "Daniele 77'"], maglie: ["home", "home"], pallone: "roteiro-hivis", meteo: "notte-sereno" },
   ]},
   { numero: 9, partite: [
-    { casa: "bari", ospite: "cagliari", meteo: "notte-sereno" },
-    { casa: "genoa", ospite: "fiorentina", meteo: "giorno-pioggia" },
-    { casa: "inter", ospite: "juventus", meteo: "notte-sereno" },
-    { casa: "lazio", ospite: "napoli", meteo: "notte-sereno" },
-    { casa: "reggina", ospite: "parma", meteo: "giorno-sereno" },
-    { casa: "roma", ospite: "sampdoria", meteo: "notte-sereno" },
+    { casa: "bari", ospite: "cagliari", gol: [1, 0], marcatoriCasa: ["Ugo 27'"], marcatoriOspite: [], maglie: ["home", "third"], pallone: "roteiro-hivis", meteo: "notte-sereno" },
+    { casa: "genoa", ospite: "fiorentina", gol: [1, 0], marcatoriCasa: ["Filippo 34'"], marcatoriOspite: [], maglie: ["home", "away"], pallone: "roteiro-hivis", meteo: "giorno-sereno" },
+    { casa: "inter", ospite: "juventus", gol: [2, 1], marcatoriCasa: ["Simone 55'", "Mattia 61'"], marcatoriOspite: ["Alex 78'"], maglie: ["home", "home"], pallone: "roteiro-hivis", meteo: "notte-sereno" },
+    { casa: "lazio", ospite: "napoli", gol: [0, 0], marcatoriCasa: [], marcatoriOspite: [], maglie: ["home", "fourth"], pallone: "roteiro-hivis", meteo: "notte-sereno" },
+    { casa: "reggina", ospite: "parma", gol: [0, 1], marcatoriCasa: [], marcatoriOspite: ["Daniele 72'"], maglie: ["home", "away"], pallone: "roteiro-hivis", meteo: "giorno-sereno" },
+    { casa: "roma", ospite: "sampdoria", gol: [1, 1], marcatoriCasa: ["Simone 89'"], marcatoriOspite: ["Antonio 90'"], maglie: ["home", "home"], pallone: "roteiro-hivis", meteo: "giorno-sereno" },
   ]},
   { numero: 10, partite: [
     { casa: "bari", ospite: "inter", meteo: "notte-sereno" },
