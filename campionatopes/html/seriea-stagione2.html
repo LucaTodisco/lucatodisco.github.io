@@ -12,11 +12,12 @@
     <div class="testata-interno">
       <img id="logo-competizione" class="testata-logo" alt="">
       <div class="testata-testi">
-        <h1 id="titolo">Serie A</h1>
+        <h1 id="titolo"></h1>
         <div id="sottotitolo" class="testata-sotto"></div>
       </div>
       <div id="stato-giornata" class="testata-stato"></div>
     </div>
+    <nav id="campionati" class="campionati" aria-label="Campionati"></nav>
     <nav class="schede" aria-label="Sezioni">
       <a href="#classifica" data-scheda="classifica">Classifica</a>
       <a href="#risultati" data-scheda="risultati">Risultati</a>
@@ -28,9 +29,11 @@
 
   <main id="contenuto" class="contenuto"></main>
 
-  <footer class="piede">Campionato PES 6 · aggiornato alla <span id="piede-giornata"></span></footer>
+  <footer class="piede">Campionato PES 6 · <span id="piede-giornata"></span></footer>
 
-  <script src="dati.js"></script>
+  <script src="competizioni.js"></script>
+  <!-- L'unica riga che cambia da un campionato all'altro: -->
+  <script src="dati/seriea-stagione2.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
