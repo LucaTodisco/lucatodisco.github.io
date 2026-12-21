@@ -384,7 +384,7 @@ document.getElementById("titolo").textContent = STAGIONE.titolo;
 document.getElementById("sottotitolo").textContent = STAGIONE.sottotitolo;
 document.title = `${STAGIONE.titolo} - ${STAGIONE.sottotitolo}`;
 const logoComp = document.getElementById("logo-competizione");
-if (STAGIONE.logo) logoComp.src = R + STAGIONE.logo; else logoComp.remove();
+if (STAGIONE.logo) { logoComp.onerror = () => logoComp.remove(); logoComp.src = R + STAGIONE.logo; } else logoComp.remove();
 const totale = STAGIONE.giornateTotali || GIORNATE.length;
 document.getElementById("stato-giornata").innerHTML = `Giornata ${ultimaGiornata}<br><small>di ${totale}</small>`;
 document.getElementById("piede-giornata").textContent = `${ultimaGiornata}ª giornata`;
