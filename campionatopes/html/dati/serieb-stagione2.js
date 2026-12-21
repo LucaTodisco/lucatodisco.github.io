@@ -120,7 +120,7 @@ const GIORNATE = [
     { casa: "empoli", ospite: "milan", gol: [0, 0], marcatoriCasa: [], marcatoriOspite: [], meteo: "notte-sereno" },
     { casa: "monza", ospite: "wedevis", gol: [1, 2], marcatoriCasa: [], marcatoriOspite: [], meteo: "giorno-sereno" },
     { casa: "palermo", ospite: "bologna", gol: [2, 2], marcatoriCasa: [], marcatoriOspite: [], meteo: "notte-sereno" },
-    { casa: "udinese", ospite: "hellasverona", meteo: "giorno-sereno" },
+    { casa: "udinese", ospite: "hellasverona", gol: [2, 1], marcatoriCasa: [], marcatoriOspite: [], maglie: ["home", "third"], pallone: "roteiro-hivis", meteo: "giorno-sereno" },
     { casa: "venezia", ospite: "perugia", gol: [0, 0], marcatoriCasa: [], marcatoriOspite: [], meteo: "notte-sereno" },
   ]},
   { numero: 9, partite: [
