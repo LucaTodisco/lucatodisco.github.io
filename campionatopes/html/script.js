@@ -1,1304 +1,398 @@
-const giornate = [
-	{
-	numero: 1,
-	partite: [
-	  {
-		squadraCasa: "Bari",
-		squadraOspite: "Parma",
-		punteggioCasa: 0,
-		punteggioOspite: 1,
-		marcatoriCasa: [],
-		marcatoriOspite: ["53' David"],
-		logoCasa: "../img/bari-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		magliaCasa: "../img/kits/stagione2/bari-home.png",
-		magliaOspite: "../img/kits/stagione2/parma-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/bari-notte-sereno.png",
-		note: "Stadio San Nicola - Bari",
-		inProgramma: false
-	  },
-	  {
-		squadraCasa: "Cagliari",
-		squadraOspite: "Napoli",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Fabio 5'"],
-		marcatoriOspite: ["90' Gilberto"],
-		logoCasa: "../img/cagliari-logo.png",
-		logoOspite: "../img/napoli-logo.png",
-		magliaCasa: "../img/kits/stagione2/cagliari-home.png",
-		magliaOspite: "../img/kits/stagione2/napoli-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/cagliari-notte-sereno.png",
-		note: "Unipol Domus - Cagliari",
-		inProgramma: false
-	  },
-	  {
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Reggina",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Chris 67'"],
-		marcatoriOspite: ["57' Autorete"],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/reggina-logo.png",
-		magliaCasa: "../img/kits/stagione2/fiorentina-home.png",
-		magliaOspite: "../img/kits/stagione2/reggina-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/fiorentina-giorno-sereno.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: false
-	  },
-	  {
-		squadraCasa: "Genoa",
-		squadraOspite: "Juventus",
-		punteggioCasa: 0,
-		punteggioOspite: 1,
-		marcatoriCasa: [],
-		marcatoriOspite: ["76' Mattia"],
-		logoCasa: "../img/genoa-logo.png",
-		logoOspite: "../img/juventus-logo.png",
-		magliaCasa: "../img/kits/stagione2/genoa-home.png",
-		magliaOspite: "../img/kits/stagione2/juventus-third.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/genoa-giorno-sereno.png",
-		note: "Stadio Luigi Ferrari - Genova",
-		inProgramma: false
-	  },
-	  {
-		squadraCasa: "Inter",
-		squadraOspite: "Sampdoria",
-		punteggioCasa: 2,
-		punteggioOspite: 2,
-		marcatoriCasa: ["Mattia 59'","Simone 90'"],
-		marcatoriOspite: ["4' Antonio","51' Giampaolo"],
-		logoCasa: "../img/inter-logo.png",
-		logoOspite: "../img/sampdoria-logo.png",
-		magliaCasa: "../img/kits/stagione2/inter-home.png",
-		magliaOspite: "../img/kits/stagione2/sampdoria-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/inter-giorno-sereno.png",
-		note: "Stadio Giuseppe Meazza - Milano",
-		inProgramma: false
-	  },
-	  {
-		squadraCasa: "Lazio",
-		squadraOspite: "Roma",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/roma-logo.png",
-		magliaCasa: "../img/kits/stagione2/lazio-home.png",
-		magliaOspite: "../img/kits/stagione2/roma-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/lazio-notte-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: false
-	  },
-	]
-	},
-	{
-	numero: 2,
-	partite: [
-	{
-		squadraCasa: "Juventus",
-		squadraOspite: "Bari",
-		punteggioCasa: 1,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Christian 12'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/juventus-logo.png",
-		logoOspite: "../img/bari-logo.png",
-		magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		magliaOspite: "../img/kits/stagione2/bari-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/juventus-notte-sereno.png",
-		note: "Allianz Stadium - Torino",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Napoli",
-		squadraOspite: "Genoa",
-		punteggioCasa: 1,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Marek 89'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/napoli-logo.png",
-		logoOspite: "../img/genoa-logo.png",
-		magliaCasa: "../img/kits/stagione2/napoli-home.png",
-		magliaOspite: "../img/kits/stagione2/genoa-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/napoli-giorno-pioggia.png",
-		note: "Stadio Maradona - Napoli",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Parma",
-		squadraOspite: "Lazio",
-		punteggioCasa: 2,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Simone 37'","Alberto 87'"],
-		marcatoriOspite: ["8' Andrea"],
-		logoCasa: "../img/parma-logo.png",
-		logoOspite: "../img/lazio-logo.png",
-		magliaCasa: "../img/kits/stagione2/parma-home.png",
-		magliaOspite: "../img/kits/stagione2/lazio-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/parma-giorno-sereno.png",
-		note: "Stadio Ennio Tardini - Parma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Reggina",
-		squadraOspite: "Cagliari",
-		punteggioCasa: 0,
-		punteggioOspite: 1,
-		marcatoriCasa: [],
-		marcatoriOspite: ["72' Fabio"],
-		logoCasa: "../img/reggina-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		magliaCasa: "../img/kits/stagione2/reggina-home.png",
-		magliaOspite: "../img/kits/stagione2/cagliari-third.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/reggina-giorno-pioggia.png",
-		note: "Stadio Oreste Granillo - Reggio Calabria",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Roma",
-		squadraOspite: "Inter",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/roma-logo.png",
-		logoOspite: "../img/inter-logo.png",
-		magliaCasa: "../img/kits/stagione2/roma-home.png",
-		magliaOspite: "../img/kits/stagione2/inter-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/roma-notte-sereno.png",
-		note: "Stadio Olimpico  - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Sampdoria",
-		squadraOspite: "Fiorentina",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Giampaolo 63'"],
-		marcatoriOspite: ["47' Autorete"],
-		logoCasa: "../img/sampdoria-logo.png",
-		logoOspite: "../img/fiorentina-logo.png",
-		magliaCasa: "../img/kits/stagione2/sampdoria-home.png",
-		magliaOspite: "../img/kits/stagione2/fiorentina-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/sampdoria-notte-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 3,
-	partite: [
-	{
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Bari",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Roberto 19'"],
-		marcatoriOspite: ["56' Lorenzo"],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/bari-logo.png",
-		magliaCasa: "../img/kits/stagione2/fiorentina-home.png",
-		magliaOspite: "../img/kits/stagione2/bari-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/fiorentina-giorno-pioggia.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Inter",
-		squadraOspite: "Cagliari",
-		punteggioCasa: 3,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Simone 22'","Fabio 37'","Autorete 81'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/inter-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		magliaCasa: "../img/kits/stagione2/inter-home.png",
-		magliaOspite: "../img/kits/stagione2/cagliari-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/inter-notte-sereno.png",
-		note: "Stadio Giuseppe Meazza - Milano",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Juventus",
-		squadraOspite: "Parma",
-		punteggioCasa: 1,
-		punteggioOspite: 2,
-		marcatoriCasa: ["Michele 16'"],
-		marcatoriOspite: ["53' David", "76' Alberto"],
-		logoCasa: "../img/juventus-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		magliaOspite: "../img/kits/stagione2/parma-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/juventus-notte-sereno.png",
-		note: "Allianz Stadium - Torino",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Lazio",
-		squadraOspite: "Genoa",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Andrea 51'"],
-		marcatoriOspite: ["56' Lorenzo"],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/genoa-logo.png",
-		magliaCasa: "../img/kits/stagione2/lazio-home.png",
-		magliaOspite: "../img/kits/stagione2/genoa-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/lazio-giorno-sereno.png",
-		note: "Stadio Olimpico  - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Napoli",
-		squadraOspite: "Roma",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/napoli-logo.png",
-		logoOspite: "../img/roma-logo.png",
-		magliaCasa: "../img/kits/stagione2/napoli-home.png",
-		magliaOspite: "../img/kits/stagione2/roma-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/napoli-notte-sereno.png",
-		note: "Stadio Maradona - Napoli",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Reggina",
-		squadraOspite: "Sampdoria",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/reggina-logo.png",
-		logoOspite: "../img/sampdoria-logo.png",
-		magliaCasa: "../img/kits/stagione2/reggina-home.png",
-		magliaOspite: "../img/kits/stagione2/sampdoria-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/reggina-giorno-sereno.png",
-		note: "Stadio Oreste Granillo - Reggio Calabria",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 4,
-	partite: [
-	{
-		squadraCasa: "Bari",
-		squadraOspite: "Reggina",
-		punteggioCasa: 2,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Sebastian 42'", "Sebastian 45'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/bari-logo.png",
-		logoOspite: "../img/reggina-logo.png",
-		magliaCasa: "../img/kits/stagione2/bari-home.png",
-		magliaOspite: "../img/kits/stagione2/reggina-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/bari-giorno-sereno.png",
-		note: "Stadio San Nicola - Bari",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Cagliari",
-		squadraOspite: "Lazio",
-		punteggioCasa: 1,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Roberto 71'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/cagliari-logo.png",
-		logoOspite: "../img/lazio-logo.png",
-		magliaCasa: "../img/kits/stagione2/cagliari-home.png",
-		magliaOspite: "../img/kits/stagione2/lazio-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/cagliari-giorno-sereno.png",
-		note: "Unipol Domus - Cagliari",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Inter",
-		punteggioCasa: 0,
-		punteggioOspite: 2,
-		marcatoriCasa: [],
-		marcatoriOspite: ["75' Andrea", "81' Davide"],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/inter-logo.png",
-		magliaCasa: "../img/kits/stagione2/fiorentina-home.png",
-		magliaOspite: "../img/kits/stagione2/inter-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/fiorentina-notte-sereno.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Genoa",
-		squadraOspite: "Parma",
-		punteggioCasa: 2,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Adriano 2'", "Loris 10'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/genoa-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		magliaCasa: "../img/kits/stagione2/genoa-home.png",
-		magliaOspite: "../img/kits/stagione2/parma-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/genoa-notte-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Roma",
-		squadraOspite: "Juventus",
-		punteggioCasa: 3,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Autorete 57'", "Francesco 82'", "Simone 89'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/roma-logo.png",
-		logoOspite: "../img/juventus-logo.png",
-		magliaCasa: "../img/kits/stagione2/roma-home.png",
-		magliaOspite: "../img/kits/stagione2/juventus-fourth.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/roma-notte-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Sampdoria",
-		squadraOspite: "Napoli",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Giampaolo 20'"],
-		marcatoriOspite: ["67' Marek"],
-		logoCasa: "../img/sampdoria-logo.png",
-		logoOspite: "../img/napoli-logo.png",
-		magliaCasa: "../img/kits/stagione2/sampdoria-home.png",
-		magliaOspite: "../img/kits/stagione2/napoli-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/sampdoria-giorno-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 5,
-	partite: [
-	{
-		squadraCasa: "Bari",
-		squadraOspite: "Genoa",
-		punteggioCasa: 0,
-		punteggioOspite: 1,
-		marcatoriCasa: [],
-		marcatoriOspite: ["45' Daniele"],
-		logoCasa: "../img/bari-logo.png",
-		logoOspite: "../img/genoa-logo.png",
-		magliaCasa: "../img/kits/stagione2/bari-home.png",
-		magliaOspite: "../img/kits/stagione2/genoa-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/bari-notte-pioggia.png",
-		note: "Stadio San Nicola - Bari",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Juventus",
-		squadraOspite: "Cagliari",
-		punteggioCasa: 0,
-		punteggioOspite: 1,
-		marcatoriCasa: [],
-		marcatoriOspite: ["84' Fabio"],
-		logoCasa: "../img/juventus-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		magliaOspite: "../img/kits/stagione2/cagliari-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/juventus-notte-sereno.png",
-		note: "Allianz Stadium - Torino",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Lazio",
-		squadraOspite: "Sampdoria",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/sampdoria-logo.png",
-		magliaCasa: "../img/kits/stagione2/lazio-home.png",
-		magliaOspite: "../img/kits/stagione2/sampdoria-third.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/lazio-giorno-pioggia.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Napoli",
-		squadraOspite: "Fiorentina",
-		punteggioCasa: 1,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Marek 82'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/napoli-logo.png",
-		logoOspite: "../img/fiorentina-logo.png",
-		magliaCasa: "../img/kits/stagione2/napoli-home.png",
-		magliaOspite: "../img/kits/stagione2/fiorentina-third.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/napoli-giorno-sereno.png",
-		note: "Stadio Maradona - Napoli",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Parma",
-		squadraOspite: "Roma",
-		punteggioCasa: 2,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Alberto 40'", "Alberto 60'"],
-		marcatoriOspite: ["48' Simone"],
-		logoCasa: "../img/parma-logo.png",
-		logoOspite: "../img/roma-logo.png",
-		magliaCasa: "../img/kits/stagione2/parma-home.png",
-		magliaOspite: "../img/kits/stagione2/roma-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/parma-giorno-sereno.png",
-		note: "Stadio Ennio Tardini - Parma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Reggina",
-		squadraOspite: "Inter",
-		punteggioCasa: 0,
-		punteggioOspite: 3,
-		marcatoriCasa: [],
-		marcatoriOspite: ["30' Jacopo", "55' Davide", "87' Martin"],
-		logoCasa: "../img/reggina-logo.png",
-		logoOspite: "../img/inter-logo.png",
-		magliaCasa: "../img/kits/stagione2/reggina-home.png",
-		magliaOspite: "../img/kits/stagione2/inter-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/reggina-giorno-sereno.png",
-		note: "Stadio Oreste Granillo - Reggio Calabria",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 6,
-	partite: [
-	{
-		squadraCasa: "Genoa",
-		squadraOspite: "Reggina",
-		punteggioCasa: 0,
-		punteggioOspite: 2,
-		marcatoriCasa: [],
-		marcatoriOspite: ["34' Alessandro", "53' Bruno"],
-		logoCasa: "../img/genoa-logo.png",
-		logoOspite: "../img/reggina-logo.png",
-		magliaCasa: "../img/kits/stagione2/genoa-home.png",
-		magliaOspite: "../img/kits/stagione2/reggina-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/genoa-giorno-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Inter",
-		squadraOspite: "Parma",
-		punteggioCasa: 1,
-		punteggioOspite: 2,
-		marcatoriCasa: ["Fabio 45'"],
-		marcatoriOspite: ["24' David", "76' David"],
-		logoCasa: "../img/inter-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		magliaCasa: "../img/kits/stagione2/inter-home.png",
-		magliaOspite: "../img/kits/stagione2/parma-third.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/inter-notte-pioggia.png",
-		note: "Stadio Giuseppe Meazza - Milano",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Juventus",
-		squadraOspite: "Napoli",
-		punteggioCasa: 3,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Mattia 6'", "Alex 49'", "Mattia 76'"],
-		marcatoriOspite: ["18' Marcos"],
-		logoCasa: "../img/juventus-logo.png",
-		logoOspite: "../img/napoli-logo.png",
-		magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		magliaOspite: "../img/kits/stagione2/napoli-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/juventus-giorno-sereno.png",
-		note: "Allianz Stadium - Torino",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Lazio",
-		squadraOspite: "Bari",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/bari-logo.png",
-		magliaCasa: "../img/kits/stagione2/lazio-home.png",
-		magliaOspite: "../img/kits/stagione2/bari-home.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/lazio-giorno-sereno.png",
-		note: "Stadio Olimpico  - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Roma",
-		squadraOspite: "Fiorentina",
-		punteggioCasa: 0,
-		punteggioOspite: 1,
-		marcatoriCasa: [],
-		marcatoriOspite: ["40' Gabriel"],
-		logoCasa: "../img/roma-logo.png",
-		logoOspite: "../img/fiorentina-logo.png",
-		magliaCasa: "../img/kits/stagione2/roma-third.png",
-		magliaOspite: "../img/kits/stagione2/fiorentina-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/roma-notte-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Sampdoria",
-		squadraOspite: "Cagliari",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Roberto 4'"],
-		marcatoriOspite: ["90' Lucas"],
-		logoCasa: "../img/sampdoria-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		magliaCasa: "../img/kits/stagione2/sampdoria-home.png",
-		magliaOspite: "../img/kits/stagione2/cagliari-away.png",
-		pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/sampdoria-notte-pioggia.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 7,
-	partite: [
-	{
-		squadraCasa: "Bari",
-		squadraOspite: "Sampdoria",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/bari-logo.png",
-		logoOspite: "../img/sampdoria-logo.png",
-		magliaCasa: "../img/kits/stagione2/bari-home.png",
-		magliaOspite: "../img/kits/stagione2/sampdoria-home.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/bari-giorno-sereno.png",
-		note: "Stadio San Nicola - Bari",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Cagliari",
-		punteggioCasa: 0,
-		punteggioOspite: 2,
-		marcatoriCasa: [],
-		marcatoriOspite: ["9' Salvo","19' Roberto"],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		magliaCasa: "../img/kits/stagione2/fiorentina-home.png",
-		magliaOspite: "../img/kits/stagione2/cagliari-away.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/fiorentina-giorno-sereno.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Genoa",
-		squadraOspite: "Inter",
-		punteggioCasa: 2,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Rodrigo 48'", "Lorenzo 56'"],
-		marcatoriOspite: ["45' Pasquale"],
-		logoCasa: "../img/parma-logo.png",
-		logoOspite: "../img/lazio-logo.png",
-		magliaCasa: "../img/kits/stagione2/genoa-home.png",
-		magliaOspite: "../img/kits/stagione2/inter-away.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/genoa-notte-pioggia.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Juventus",
-		squadraOspite: "Lazio",
-		punteggioCasa: 0,
-		punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/juventus-logo.png",
-		logoOspite: "../img/lazio-logo.png",
-		magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		magliaOspite: "../img/kits/stagione2/lazio-third.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/juventus-notte-sereno.png",
-		note: "Allianz Stadium - Torino",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Parma",
-		squadraOspite: "Napoli",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Renato 58'"],
-		marcatoriOspite: ["47' Dries"],
-		logoCasa: "../img/parma-logo.png",
-		logoOspite: "../img/napoli-logo.png",
-		magliaCasa: "../img/kits/stagione2/parma-home.png",
-		magliaOspite: "../img/kits/stagione2/napoli-home.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/parma-notte-sereno.png",
-		note: "Stadio Ennio Tardini - Parma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Reggina",
-		squadraOspite: "Roma",
-		punteggioCasa: 1,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Cristian 67'"],
-		marcatoriOspite: ["53' Simone"],
-		logoCasa: "../img/reggina-logo.png",
-		logoOspite: "../img/roma-logo.png",
-		magliaCasa: "../img/kits/stagione2/reggina-home.png",
-		magliaOspite: "../img/kits/stagione2/roma-away.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/reggina-giorno-sereno.png",
-		note: "Stadio Oreste Granillo - Reggio Calabria",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 8,
-	partite: [
-	{
-		squadraCasa: "Cagliari",
-		squadraOspite: "Genoa",
-		punteggioCasa: 1,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Fabio 31'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/cagliari-logo.png",
-		logoOspite: "../img/genoa-logo.png",
-		magliaCasa: "../img/kits/stagione2/cagliari-home.png",
-		magliaOspite: "../img/kits/stagione2/genoa-away.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/cagliari-giorno-sereno.png",
-		note: "Unipol Domus - Cagliari",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Juventus",
-		punteggioCasa: 2,
-		punteggioOspite: 1,
-		marcatoriCasa: ["Gabriel 43'", "Nico 82'"],
-		marcatoriOspite: ["61' Alex"],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/juventus-logo.png",
-		magliaCasa: "../img/kits/stagione2/fiorentina-home.png",
-		magliaOspite: "../img/kits/stagione2/juventus-home.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/fiorentina-notte-sereno.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Lazio",
-		squadraOspite: "Reggina",
-		punteggioCasa: 1,
-		punteggioOspite: 0,
-		marcatoriCasa: ["Pavel 29'"],
-		marcatoriOspite: [],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/reggina-logo.png",
-		magliaCasa: "../img/kits/stagione2/lazio-home.png",
-		magliaOspite: "../img/kits/stagione2/reggina-home.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/lazio-giorno-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Napoli",
-		squadraOspite: "Inter",
-		punteggioCasa: 4,
-		punteggioOspite: 3,
-		marcatoriCasa: ["Dries 16'", "Dries 23'", "Dries 49'", "Gilberto 52'"],
-		marcatoriOspite: ["18' Davide", "27' Federico", "58' Pasquale"],
-		logoCasa: "../img/napoli-logo.png",
-		logoOspite: "../img/inter-logo.png",
-		magliaCasa: "../img/kits/stagione2/napoli-home.png",
-		magliaOspite: "../img/kits/stagione2/inter-third.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/napoli-notte-sereno.png",
-		note: "Stadio Maradona  - Napoli",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Roma",
-		squadraOspite: "Bari",
-		punteggioCasa: 1,
-		punteggioOspite: 2,
-		marcatoriCasa: ["Enrik 82'"],
-		marcatoriOspite: ["41' Sebastian", "85' Federico"],
-		logoCasa: "../img/roma-logo.png",
-		logoOspite: "../img/bari-logo.png",
-		magliaCasa: "../img/kits/stagione2/roma-home.png",
-		magliaOspite: "../img/kits/stagione2/bari-third.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/roma-giorno-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: false
-	},
-	{
-		squadraCasa: "Sampdoria",
-		squadraOspite: "Parma",
-		punteggioCasa: 1,
-		punteggioOspite: 2,
-		marcatoriCasa: ["Roberto 20'"],
-		marcatoriOspite: ["33' Daniele", "77' Daniele"],
-		logoCasa: "../img/sampdoria-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		magliaCasa: "../img/kits/stagione2/sampdoria-home.png",
-		magliaOspite: "../img/kits/stagione2/parma-home.png",
-		pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/sampdoria-notte-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: false
-	}
-  ]
-	},
-	{
-	numero: 9,
-	partite: [
-	{
-		squadraCasa: "Bari",
-		squadraOspite: "Cagliari",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/bari-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/bari-notte-sereno.png",
-		note: "Stadio San Nicola - Bari",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Genoa",
-		squadraOspite: "Fiorentina",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/genoa-logo.png",
-		logoOspite: "../img/fiorentina-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/genoa-giorno-pioggia.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Inter",
-		squadraOspite: "Juventus",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/inter-logo.png",
-		logoOspite: "../img/juventus-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/inter-notte-sereno.png",
-		note: "Stadio Giuseppe Meazza - Milano",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Lazio",
-		squadraOspite: "Napoli",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/napoli-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/lazio-notte-sereno.png",
-		note: "Stadio Olimpico  - Roma",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Reggina",
-		squadraOspite: "Parma",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/reggina-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/reggina-giorno-sereno.png",
-		note: "Stadio Oreste Granillo - Reggio Calabria",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Roma",
-		squadraOspite: "Sampdoria",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/roma-logo.png",
-		logoOspite: "../img/sampdoria-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/roma-notte-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: true
-	}
-  ]
-	},
-	{
-	numero: 10,
-	partite: [
-	{
-		squadraCasa: "Bari",
-		squadraOspite: "Inter",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/bari-logo.png",
-		logoOspite: "../img/inter-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/bari-notte-sereno.png",
-		note: "Stadio San Nicola - Bari",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Lazio",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/lazio-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/fiorentina-giorno-sereno.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Genoa",
-		squadraOspite: "Roma",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/genoa-logo.png",
-		logoOspite: "../img/roma-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/genoa-giorno-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Juventus",
-		squadraOspite: "Sampdoria",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/juventus-logo.png",
-		logoOspite: "../img/sampdoria-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/juventus-notte-sereno.png",
-		note: "Allianz Stadium - Torino",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Napoli",
-		squadraOspite: "Reggina",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/napoli-logo.png",
-		logoOspite: "../img/reggina-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/napoli-giorno-sereno.png",
-		note: "Stadio Maradona - Napoli",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Parma",
-		squadraOspite: "Cagliari",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/parma-logo.png",
-		logoOspite: "../img/cagliari-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/parma-notte-sereno.png",
-		note: "Stadio Ennio Tardini - Parma",
-		inProgramma: true
-	}
-  ]
-	},
-	{
-	numero: 11,
-	partite: [
-	{
-		squadraCasa: "Cagliari",
-		squadraOspite: "Roma",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/cagliari-logo.png",
-		logoOspite: "../img/roma-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/cagliari-notte-sereno.png",
-		note: "Unipol Domus - Cagliari",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Fiorentina",
-		squadraOspite: "Parma",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/fiorentina-logo.png",
-		logoOspite: "../img/parma-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/fiorentina-giorno-pioggia.png",
-		note: "Stadio Artemio Franchi - Firenze",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Lazio",
-		squadraOspite: "Inter",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/lazio-logo.png",
-		logoOspite: "../img/inter-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/lazio-giorno-sereno.png",
-		note: "Stadio Olimpico - Roma",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Napoli",
-		squadraOspite: "Bari",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/napoli-logo.png",
-		logoOspite: "../img/bari-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-blue.png",
-		stadioImg: "../img/stadiums/napoli-notte-sereno.png",
-		note: "Stadio Maradona - Napoli",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Reggina",
-		squadraOspite: "Juventus",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/reggina-logo.png",
-		logoOspite: "../img/juventus-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/reggina-giorno-pioggia.png",
-		note: "Stadio Oreste Granillo - Reggio Calabria",
-		inProgramma: true
-	},
-	{
-		squadraCasa: "Sampdoria",
-		squadraOspite: "Genoa",
-		//punteggioCasa: 0,
-		//punteggioOspite: 0,
-		marcatoriCasa: [],
-		marcatoriOspite: [],
-		logoCasa: "../img/sampdoria-logo.png",
-		logoOspite: "../img/genoa-logo.png",
-		//magliaCasa: "../img/kits/stagione2/juventus-home.png",
-		//magliaOspite: "../img/kits/stagione2/bari-home.png",
-		//pallone: "../img/balls/stagione2/roteiro-hivis.png",
-		stadioImg: "../img/stadiums/sampdoria-notte-sereno.png",
-		note: "Stadio Luigi Ferraris - Genova",
-		inProgramma: true
-	}
-  ]
-	}
-];
+// =========================================================
+//  SITO CAMPIONATO PES 6
+//  Qui non c'è niente da modificare: i dati stanno in dati.js
+// =========================================================
 
-function generaCalendario() {
-  const calendario = document.getElementById("calendario");
-  calendario.innerHTML = "";
+// Colori delle linee nel grafico "Andamento"
+const COLORI_SQUADRE = {
+  bari: "#e53935", cagliari: "#8e244d", fiorentina: "#6a2c91", genoa: "#455a64",
+  inter: "#0d47a1", juventus: "#111111", lazio: "#4fc3f7", napoli: "#0288d1",
+  parma: "#f9a825", reggina: "#a1887f", roma: "#ef6c00", sampdoria: "#2e7d32",
+};
+const COLORI_RISERVA = ["#00897b", "#c2185b", "#5d4037", "#7cb342", "#3949ab", "#f4511e", "#6d4c41", "#00acc1"];
 
-  giornate.forEach((giornata, index) => {
-    const giornataEl = document.createElement("div");
-    giornataEl.classList.add("giornata");
+const R = STAGIONE.risorse || "../img/";
+const percorso = {
+  logo: (s) => R + SQUADRE[s].logo,
+  maglia: (s, tipo) => `${R}kits/${STAGIONE.cartella}/${SQUADRE[s].maglie}-${tipo}.png`,
+  pallone: (p) => `${R}balls/${STAGIONE.cartella}/${p}.png`,
+  stadio: (p) => `${R}stadiums/${p.stadio || p.casa}-${p.meteo || "giorno-sereno"}.png`,
+};
 
-    const anteprima = document.createElement("div");
-    anteprima.classList.add("anteprima-giornata");
-    anteprima.textContent = `${giornata.numero}a giornata`;
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nome = (s) => (SQUADRE[s] ? SQUADRE[s].nome : s);
+const giocata = (p) => Array.isArray(p.gol);
+const colore = (s, i) => (SQUADRE[s] && SQUADRE[s].colore) || COLORI_SQUADRE[s] || COLORI_RISERVA[i % COLORI_RISERVA.length];
+const meteoTesto = (m) => ({ "giorno-sereno": "Giorno · sereno", "giorno-pioggia": "Giorno · pioggia", "notte-sereno": "Notte · sereno", "notte-pioggia": "Notte · pioggia" }[m] || "");
 
-    const contenuto = document.createElement("div");
-    contenuto.classList.add("contenuto-giornata");
+// ---------- Calcoli ----------
+const SIGLE = Object.keys(SQUADRE);
+const giornateGiocate = GIORNATE.filter((g) => g.partite.some(giocata)).map((g) => g.numero);
+const ultimaGiornata = giornateGiocate.length ? Math.max(...giornateGiocate) : 0;
+const prossimaGiornata = GIORNATE.find((g) => g.partite.some((p) => !giocata(p)));
 
-    giornata.partite.forEach((partita, i) => {
-      const partitaEl = document.createElement("div");
-      partitaEl.classList.add("partita");
-
-      const titolo = document.createElement("div");
-      titolo.classList.add("titolo-partita");
-      titolo.innerHTML = `
-        <div class="logo-blocco"><img class="logo-squadra" src="${partita.logoCasa}" alt="${partita.squadraCasa}"></div>
-        <div class="nome-squadra">${partita.squadraCasa}</div>
-        <div class="punteggio">${partita.inProgramma ? "-" : partita.punteggioCasa + " - " + partita.punteggioOspite}</div>
-        <div class="nome-squadra">${partita.squadraOspite}</div>
-        <div class="logo-blocco"><img class="logo-squadra" src="${partita.logoOspite}" alt="${partita.squadraOspite}"></div>
-      `;
-
-      const dettagli = document.createElement("div");
-      dettagli.classList.add("dettagli");
-      dettagli.style.backgroundImage = `url('${partita.stadioImg}')`;
-
-      const overlay = document.createElement("div");
-      overlay.classList.add("overlay");
-
-      if (!partita.inProgramma) {
-        const marcatori = document.createElement("div");
-        marcatori.classList.add("marcatori");
-        marcatori.innerHTML = `
-          <div class="marcatore casa">${partita.marcatoriCasa.join("<br>")}</div>
-          <div class="marcatore ospite">${partita.marcatoriOspite.join("<br>")}</div>
-        `;
-        overlay.appendChild(marcatori);
-
-        const divise = document.createElement("div");
-        divise.classList.add("divise");
-        divise.innerHTML = `
-          <img class="divisa" src="${partita.magliaCasa}">
-          <img class="pallone" src="${partita.pallone}">
-          <img class="divisa" src="${partita.magliaOspite}">
-        `;
-        overlay.appendChild(divise);
-      }
-
-      const note = document.createElement("div");
-      note.classList.add("note");
-      note.textContent = partita.note;
-      overlay.appendChild(note);
-
-      dettagli.appendChild(overlay);
-      dettagli.style.display = "none";
-
-      // toggle singola partita
-      partitaEl.addEventListener("click", (e) => {
-        e.stopPropagation(); // evita propagazione al click della giornata
-        const isOpen = partitaEl.classList.toggle("aperta");
-        dettagli.style.display = isOpen ? "block" : "none";
+function classificaFinoA(numero) {
+  const t = {};
+  SIGLE.forEach((s) => (t[s] = { sigla: s, pti: 0, g: 0, v: 0, n: 0, p: 0, gf: 0, gs: 0, esiti: [] }));
+  GIORNATE.filter((g) => g.numero <= numero).forEach((g) =>
+    g.partite.filter(giocata).forEach((p) => {
+      [[p.casa, p.gol[0], p.gol[1]], [p.ospite, p.gol[1], p.gol[0]]].forEach(([s, f, a]) => {
+        const x = t[s];
+        if (!x) return;
+        x.g++; x.gf += f; x.gs += a;
+        if (f > a) { x.v++; x.pti += 3; x.esiti.push("V"); }
+        else if (f === a) { x.n++; x.pti += 1; x.esiti.push("N"); }
+        else { x.p++; x.esiti.push("P"); }
       });
+    })
+  );
+  return Object.values(t)
+    .map((x) => ({ ...x, dr: x.gf - x.gs }))
+    .sort((a, b) => b.pti - a.pti || b.dr - a.dr || b.gf - a.gf || nome(a.sigla).localeCompare(nome(b.sigla)));
+}
 
-      partitaEl.appendChild(titolo);
-      partitaEl.appendChild(dettagli);
-      contenuto.appendChild(partitaEl);
-    });
+// Posizione di ogni squadra dopo ogni giornata giocata
+const storicoPosizioni = {};
+SIGLE.forEach((s) => (storicoPosizioni[s] = []));
+giornateGiocate.forEach((n) => classificaFinoA(n).forEach((x, i) => storicoPosizioni[x.sigla].push(i + 1)));
 
-    // toggle giornata
-    anteprima.addEventListener("click", () => {
-      const isOpen = giornataEl.classList.toggle("aperta");
+function leggiMarcatore(testo) {
+  const m = String(testo).trim().match(/^(.*?)\s*(\d+(?:\+\d+)?)'?$/);
+  return m ? { nome: m[1].trim(), minuto: m[2] } : { nome: String(testo).trim(), minuto: "" };
+}
+const eAutorete = (n) => /^autorete$|^aut\.?$|^autogol$/i.test(n);
 
-      if (isOpen) {
-        contenuto.style.display = "block";
-      } else {
-        contenuto.style.display = "none";
-        // chiudi tutte le partite
-        contenuto.querySelectorAll(".partita").forEach(p => {
-          p.classList.remove("aperta");
-          p.querySelector(".dettagli").style.display = "none";
-        });
+function classificaMarcatori() {
+  const m = {};
+  GIORNATE.forEach((g) => g.partite.filter(giocata).forEach((p) => {
+    [[p.marcatoriCasa, p.casa], [p.marcatoriOspite, p.ospite]].forEach(([lista, s]) => (lista || []).forEach((txt) => {
+      const { nome: n, minuto } = leggiMarcatore(txt);
+      if (!n || eAutorete(n)) return;
+      const k = n + "|" + s;
+      if (!m[k]) m[k] = { nome: n, sigla: s, gol: 0, minuti: [] };
+      m[k].gol++; m[k].minuti.push(minuto + "'");
+    }));
+  }));
+  return Object.values(m).sort((a, b) => b.gol - a.gol || a.nome.localeCompare(b.nome));
+}
+
+function partiteDi(s) {
+  const out = [];
+  GIORNATE.forEach((g) => g.partite.forEach((p) => { if (p.casa === s || p.ospite === s) out.push({ numero: g.numero, p }); }));
+  return out;
+}
+
+// ---------- Pezzi di interfaccia ----------
+function htmlForma(esiti) {
+  const ultimi = esiti.slice(-5);
+  const vuoti = Array(5 - ultimi.length).fill('<span class="vuoto"></span>');
+  return `<span class="forma" title="Ultime 5, la più recente a destra">${vuoti.join("")}${ultimi.map((e) => `<span class="${e}">${e}</span>`).join("")}</span>`;
+}
+
+function htmlSquadra(s) {
+  return `<a class="cella-squadra" href="#squadra/${s}"><img src="${percorso.logo(s)}" alt=""><span>${esc(nome(s))}</span></a>`;
+}
+
+function htmlTabellaClassifica(numero) {
+  const c = classificaFinoA(numero);
+  const precedente = giornateGiocate.filter((n) => n < numero).pop();
+  const posPrima = {};
+  if (precedente) classificaFinoA(precedente).forEach((x, i) => (posPrima[x.sigla] = i + 1));
+  const righe = c.map((x, i) => {
+    let freccia = '<td class="var ugu">–</td>';
+    if (posPrima[x.sigla]) {
+      const d = posPrima[x.sigla] - (i + 1);
+      if (d > 0) freccia = `<td class="var su" title="Guadagnate ${d} posizioni">▲${d}</td>`;
+      if (d < 0) freccia = `<td class="var giu" title="Perse ${-d} posizioni">▼${-d}</td>`;
+    }
+    return `<tr>
+      <td class="pos">${i + 1}</td>${freccia}
+      <td class="sx">${htmlSquadra(x.sigla)}</td>
+      <td class="pti">${x.pti}</td><td>${x.g}</td><td>${x.v}</td><td>${x.n}</td><td>${x.p}</td>
+      <td class="nasc-mobile">${x.gf}</td><td class="nasc-mobile">${x.gs}</td><td>${x.dr > 0 ? "+" + x.dr : x.dr}</td>
+      <td>${htmlForma(x.esiti)}</td>
+    </tr>`;
+  }).join("");
+  return `<div class="scheda-card scorri"><table class="tabella">
+    <thead><tr><th>Pos</th><th></th><th class="sx">Squadra</th><th>Pti</th><th>G</th><th>V</th><th>N</th><th>P</th>
+    <th class="nasc-mobile">GF</th><th class="nasc-mobile">GS</th><th>DR</th><th>Forma</th></tr></thead>
+    <tbody>${righe}</tbody></table></div>`;
+}
+
+function htmlProssima() {
+  if (!prossimaGiornata) return "";
+  const card = prossimaGiornata.partite.map((p) => {
+    const g = giocata(p);
+    return `<a class="prossima-partita ${g ? "prossima-giocata" : ""}" href="#risultati/${prossimaGiornata.numero}" style="background-image:url('${percorso.stadio(p)}')">
+      <div class="prossima-dentro">
+        <div class="prossima-stadio">${esc(p.note || SQUADRE[p.stadio || p.casa].stadio)}${p.meteo ? `<br><span class="prossima-meteo">${meteoTesto(p.meteo)}</span>` : ""}</div>
+        <div class="prossima-squadre">
+          <div class="prossima-squadra"><img src="${percorso.logo(p.casa)}" alt="">${esc(nome(p.casa))}</div>
+          <div class="prossima-vs">${g ? p.gol[0] + " - " + p.gol[1] : "VS"}</div>
+          <div class="prossima-squadra"><img src="${percorso.logo(p.ospite)}" alt="">${esc(nome(p.ospite))}</div>
+        </div>
+      </div></a>`;
+  }).join("");
+  const inCorso = prossimaGiornata.partite.some(giocata);
+  return `<h2 class="sezione">${inCorso ? "Giornata in corso" : "Prossima giornata"} · ${prossimaGiornata.numero}ª</h2><div class="prossima">${card}</div>`;
+}
+
+function htmlPartita(p) {
+  const g = giocata(p);
+  const marcatori = (lista, lato) => (lista || []).map((t) => {
+    const { nome: n, minuto } = leggiMarcatore(t);
+    const testo = eAutorete(n) ? "Autorete" : esc(n);
+    return lato === "casa" ? `${testo} ${minuto}'` : `${minuto}' ${testo}`;
+  }).join("<br>");
+  const dettagli = g ? `
+      <div class="marcatori">
+        <div class="marcatore casa">${marcatori(p.marcatoriCasa, "casa")}</div>
+        <div class="marcatore ospite">${marcatori(p.marcatoriOspite, "ospite")}</div>
+      </div>
+      <div class="divise">
+        ${p.maglie ? `<img class="divisa" loading="lazy" src="${percorso.maglia(p.casa, p.maglie[0])}" alt="">` : ""}
+        ${p.pallone ? `<img class="pallone" loading="lazy" src="${percorso.pallone(p.pallone)}" alt="">` : ""}
+        ${p.maglie ? `<img class="divisa" loading="lazy" src="${percorso.maglia(p.ospite, p.maglie[1])}" alt="">` : ""}
+      </div>` : "";
+  return `<div class="partita ${g ? "" : "da-giocare"}">
+    <div class="titolo-partita">
+      <div class="logo-blocco"><img class="logo-squadra" src="${percorso.logo(p.casa)}" alt="${esc(nome(p.casa))}"></div>
+      <div class="nome-squadra">${esc(nome(p.casa))}</div>
+      <div class="punteggio">${g ? p.gol[0] + " - " + p.gol[1] : "da giocare"}</div>
+      <div class="nome-squadra">${esc(nome(p.ospite))}</div>
+      <div class="logo-blocco"><img class="logo-squadra" src="${percorso.logo(p.ospite)}" alt="${esc(nome(p.ospite))}"></div>
+    </div>
+    <div class="dettagli" style="background-image:url('${percorso.stadio(p)}')">
+      <div class="overlay">${dettagli}<div class="note">${esc(p.note || SQUADRE[p.stadio || p.casa].stadio)}</div></div>
+    </div>
+  </div>`;
+}
+
+// ---------- Pagine ----------
+const pagine = {
+  classifica() {
+    const opzioni = giornateGiocate.slice().reverse().map((n) => `<option value="${n}">dopo la ${n}ª giornata</option>`).join("");
+    return `${htmlProssima()}
+      <h2 class="sezione">Classifica
+        <span class="extra"><label for="sel-giornata">Mostra</label><select id="sel-giornata">${opzioni}</select></span>
+      </h2>
+      <div id="box-classifica">${htmlTabellaClassifica(ultimaGiornata)}</div>
+      <div class="legenda">▲▼ posizioni guadagnate o perse rispetto alla giornata precedente · Forma: ultime 5 partite, la più recente a destra</div>`;
+  },
+
+  risultati(numero) {
+    const n = Number(numero) || (prossimaGiornata && prossimaGiornata.partite.some(giocata) ? prossimaGiornata.numero : ultimaGiornata || 1);
+    const g = GIORNATE.find((x) => x.numero === n) || GIORNATE[0];
+    const bottoni = GIORNATE.map((x) => {
+      const fatta = x.partite.some(giocata);
+      return `<button data-g="${x.numero}" class="${x.numero === g.numero ? "attivo" : ""} ${fatta ? "" : "dagiocare"}">${x.numero}</button>`;
+    }).join("");
+    return `<h2 class="sezione">Risultati</h2>
+      <div class="selettore-giornate" aria-label="Scegli la giornata">${bottoni}</div>
+      <p class="giornata-titolo">${g.numero}ª giornata</p>
+      <div id="lista-partite">${g.partite.map(htmlPartita).join("")}</div>
+      <div class="legenda">Tocca una partita per vedere marcatori, divise e stadio.</div>`;
+  },
+
+  marcatori() {
+    const lista = classificaMarcatori();
+    if (!lista.length) return `<h2 class="sezione">Marcatori</h2><div class="scheda-card vuoto-msg">Nessun gol ancora.</div>`;
+    const max = lista[0].gol;
+    const top = lista.filter((x) => x.gol === max);
+    const podio = top.slice(0, 4).map((x) => `<a class="podio-card" href="#squadra/${x.sigla}">
+        <img src="${percorso.logo(x.sigla)}" alt=""><div><div class="podio-nome">${esc(x.nome)}</div><div class="podio-squadra">${esc(nome(x.sigla))}</div></div>
+        <div class="podio-gol">${x.gol}</div></a>`).join("");
+    let pos = 0, prec = null;
+    const righe = lista.map((x, i) => {
+      if (x.gol !== prec) { pos = i + 1; prec = x.gol; }
+      return `<tr><td class="pos">${pos}</td><td class="sx"><b>${esc(x.nome)}</b></td><td class="sx">${htmlSquadra(x.sigla)}</td>
+        <td class="pti">${x.gol}</td><td class="nasc-mobile"><div class="barra"><div style="width:${(x.gol / max) * 100}%"></div></div></td>
+        <td class="sx nasc-mobile minuti">${x.minuti.join(", ")}</td></tr>`;
+    }).join("");
+    const autoreti = GIORNATE.reduce((t, g) => t + g.partite.filter(giocata).reduce((a, p) =>
+      a + [...(p.marcatoriCasa || []), ...(p.marcatoriOspite || [])].filter((m) => eAutorete(leggiMarcatore(m).nome)).length, 0), 0);
+    return `<h2 class="sezione">Capocannonier${top.length > 1 ? "i" : "e"}</h2><div class="podio">${podio}</div>
+      <h2 class="sezione">Classifica marcatori</h2>
+      <div class="scheda-card scorri"><table class="tabella"><thead><tr><th>Pos</th><th class="sx">Giocatore</th><th class="sx">Squadra</th><th>Gol</th><th class="nasc-mobile"></th><th class="sx nasc-mobile">Minuti</th></tr></thead>
+      <tbody>${righe}</tbody></table></div>
+      ${autoreti ? `<div class="legenda">Autoreti (non conteggiate): ${autoreti}</div>` : ""}`;
+  },
+
+  andamento() {
+    const chip = SIGLE.slice().sort((a, b) => nome(a).localeCompare(nome(b))).map((s) =>
+      `<button data-s="${s}"><img src="${percorso.logo(s)}" alt=""><i style="background:${colore(s, SIGLE.indexOf(s))}"></i>${esc(nome(s))}</button>`).join("");
+    const intest = giornateGiocate.map((n) => `<th>${n}ª</th>`).join("");
+    const ordine = classificaFinoA(ultimaGiornata).map((x) => x.sigla);
+    const righe = ordine.map((s) => `<tr><td class="sx">${htmlSquadra(s)}</td>${storicoPosizioni[s].map((p) => `<td class="${p === 1 ? "p1" : ""}">${p}</td>`).join("")}</tr>`).join("");
+    return `<h2 class="sezione">Andamento della classifica</h2>
+      <div class="grafico-box"><div class="grafico" id="grafico">${svgAndamento(SIGLE)}</div></div>
+      <div class="chip-squadre" id="chip">${chip}</div>
+      <div class="legenda">Tocca una o più squadre per evidenziarle. Tocca di nuovo per toglierle.</div>
+      <h2 class="sezione">Posizione giornata per giornata</h2>
+      <div class="scheda-card scorri"><table class="tabella griglia-pos"><thead><tr><th class="sx">Squadra</th>${intest}</tr></thead><tbody>${righe}</tbody></table></div>`;
+  },
+
+  squadre() {
+    const elenco = SIGLE.slice().sort((a, b) => nome(a).localeCompare(nome(b)))
+      .map((s) => `<a href="#squadra/${s}"><img src="${percorso.logo(s)}" alt="">${esc(nome(s))}</a>`).join("");
+    return `<h2 class="sezione">Squadre</h2><div class="elenco-squadre">${elenco}</div>`;
+  },
+
+  squadra(s) {
+    if (!SQUADRE[s]) return pagine.squadre();
+    const c = classificaFinoA(ultimaGiornata);
+    const pos = c.findIndex((x) => x.sigla === s) + 1;
+    const x = c[pos - 1];
+    const partite = partiteDi(s);
+    const giocate = partite.filter(({ p }) => giocata(p));
+    const casa = giocate.filter(({ p }) => p.casa === s);
+    const pti = (lista) => lista.reduce((t, { p }) => {
+      const [f, a] = p.casa === s ? p.gol : [p.gol[1], p.gol[0]];
+      return t + (f > a ? 3 : f === a ? 1 : 0);
+    }, 0);
+    const inviolate = giocate.filter(({ p }) => (p.casa === s ? p.gol[1] : p.gol[0]) === 0).length;
+    const meteoStadio = (casa[0] && casa[0].p.meteo) || "giorno-sereno";
+
+    const righe = partite.map(({ numero, p }) => {
+      const g = giocata(p);
+      let esito = "";
+      if (g) {
+        const [f, a] = p.casa === s ? p.gol : [p.gol[1], p.gol[0]];
+        const e = f > a ? "V" : f === a ? "N" : "P";
+        esito = `<span class="esito ${e}">${e}</span>`;
       }
+      return `<a class="riga-partita" href="#risultati/${numero}">
+        <span class="g">${numero}ª</span>
+        <span class="casa ${p.casa === s ? "io" : ""}">${esc(nome(p.casa))}</span>
+        <span class="ris ${g ? "" : "dg"}">${g ? p.gol[0] + " - " + p.gol[1] : "–"}</span>
+        <span class="${p.ospite === s ? "io" : ""}">${esc(nome(p.ospite))}</span>${esito}</a>`;
+    }).join("");
+
+    const marcatori = classificaMarcatori().filter((m) => m.sigla === s);
+    const righeMarc = marcatori.length
+      ? marcatori.map((m) => `<tr><td class="sx"><b>${esc(m.nome)}</b></td><td class="pti">${m.gol}</td><td class="sx minuti">${m.minuti.join(", ")}</td></tr>`).join("")
+      : `<tr><td class="vuoto-msg" colspan="3">Nessun gol ancora</td></tr>`;
+
+    const maglie = [];
+    giocate.forEach(({ p }) => {
+      if (!p.maglie) return;
+      const tipo = p.casa === s ? p.maglie[0] : p.maglie[1];
+      const m = maglie.find((y) => y.tipo === tipo);
+      if (m) m.volte++; else maglie.push({ tipo, volte: 1 });
     });
+    const htmlMaglie = maglie.length ? maglie.map((m) =>
+      `<figure><img loading="lazy" src="${percorso.maglia(s, m.tipo)}" alt="">${esc(m.tipo)} · ${m.volte}×</figure>`).join("") : `<div class="vuoto-msg">Nessuna partita giocata</div>`;
 
-    giornataEl.appendChild(anteprima);
-    giornataEl.appendChild(contenuto);
-    calendario.appendChild(giornataEl);
-  });
+    return `<a class="indietro" href="#squadre">← Tutte le squadre</a>
+      <div class="squadra-hero" style="background-image:url('${R}stadiums/${s}-${meteoStadio}.png')">
+        <div class="squadra-hero-dentro">
+          <img class="logo" src="${percorso.logo(s)}" alt="">
+          <div><h2>${esc(nome(s))}</h2><div class="stadio">${esc(SQUADRE[s].stadio)}</div><div style="margin-top:8px">${htmlForma(x.esiti)}</div></div>
+          <div class="posizione"><b>${pos}ª</b>in classifica</div>
+        </div>
+      </div>
+      <div class="numeri">
+        <div class="numero"><small>Punti</small><b>${x.pti}</b></div>
+        <div class="numero"><small>V · N · P</small><b>${x.v} · ${x.n} · ${x.p}</b></div>
+        <div class="numero"><small>Gol fatti / subiti</small><b>${x.gf} / ${x.gs}</b></div>
+        <div class="numero"><small>Punti casa / trasferta</small><b>${pti(casa)} / ${pti(giocate) - pti(casa)}</b></div>
+        <div class="numero"><small>Porta inviolata</small><b>${inviolate}</b></div>
+      </div>
+      <h2 class="sezione">Andamento</h2>
+      <div class="grafico-box"><div class="grafico filtro">${svgAndamento([s], true)}</div></div>
+      <div class="due-colonne">
+        <div><h2 class="sezione">Partite</h2><div class="scheda-card lista-partite">${righe}</div></div>
+        <div>
+          <h2 class="sezione">Marcatori</h2>
+          <div class="scheda-card"><table class="tabella"><tbody>${righeMarc}</tbody></table></div>
+          <h2 class="sezione">Divise usate</h2>
+          <div class="scheda-card maglie-usate">${htmlMaglie}</div>
+        </div>
+      </div>`;
+  },
+};
+
+// Grafico a linee delle posizioni (1 in alto)
+function svgAndamento(sigle, singola) {
+  const n = giornateGiocate.length;
+  const tot = SIGLE.length;
+  if (!n) return `<div class="vuoto-msg">Nessuna giornata giocata</div>`;
+  const stretto = window.innerWidth < 600;
+  const W = stretto ? 400 : 900, H = singola ? (stretto ? 200 : 220) : (stretto ? 460 : 420);
+  const sx = stretto ? 28 : 40, dx = stretto ? 36 : 50, su = 16, giu = 30;
+  const X = (i) => (n === 1 ? (sx + W - dx) / 2 : sx + (i * (W - sx - dx)) / (n - 1));
+  const Y = (p) => su + ((p - 1) * (H - su - giu)) / (tot - 1);
+  let assi = "";
+  for (let p = 1; p <= tot; p++) {
+    if (singola && p !== 1 && p !== tot && p % 3 !== 0) continue;
+    assi += `<line x1="${sx}" x2="${W - dx}" y1="${Y(p)}" y2="${Y(p)}" stroke="#eee"/><text x="${sx - 10}" y="${Y(p) + 4}" text-anchor="end">${p}</text>`;
+  }
+  giornateGiocate.forEach((g, i) => (assi += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${g}ª</text>`));
+  const serie = sigle.map((s) => {
+    const c = colore(s, SIGLE.indexOf(s));
+    const pts = storicoPosizioni[s].map((p, i) => `${X(i)},${Y(p)}`).join(" ");
+    const ultimo = storicoPosizioni[s][n - 1];
+    const punti = storicoPosizioni[s].map((p, i) => `<circle class="punto" cx="${X(i)}" cy="${Y(p)}" r="${singola ? 5 : 4}" fill="#fff" stroke="${c}" stroke-width="2.5"><title>${esc(nome(s))}: ${p}ª dopo la ${giornateGiocate[i]}ª giornata</title></circle>`).join("");
+    const etich = singola ? `<text x="${X(n - 1) + 10}" y="${Y(ultimo) + 4}" style="fill:${c};font-family:DINNextBold">${ultimo}ª</text>`
+      : `<image href="${percorso.logo(s)}" x="${X(n - 1) + 10}" y="${Y(ultimo) - 11}" width="22" height="22"/>`;
+    return `<g class="serie ${singola ? "evidenziata" : ""}" data-s="${s}"><polyline class="linea" points="${pts}" stroke="${c}"/>${punti}${etich}</g>`;
+  }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Posizione in classifica giornata per giornata">${assi}${serie}</svg>`;
 }
 
-// ARRAY DELLA CLASSIFICA MANUALE
-// Modifica tu i numeri qui dentro per aggiornare la classifica!
-const classificaDati = [
-  { nome: "Parma", logo: "../img/parma-logo.png", punti: 19, vinte: 6, nulle: 1, perse: 1, gf: 12, gs: 8 },
-  { nome: "Juventus", logo: "../img/juventus-logo.png", punti: 10, vinte: 3, nulle: 1, perse: 4, gf: 7, gs: 9 },
-  { nome: "Cagliari", logo: "../img/cagliari-logo.png", punti: 17, vinte: 5, nulle: 2, perse: 1, gf: 8, gs: 5 },
-  { nome: "Napoli", logo: "../img/napoli-logo.png", punti: 13, vinte: 3, nulle: 4, perse: 1, gf: 10, gs: 9 },
-  { nome: "Fiorentina", logo: "../img/fiorentina-logo.png", punti: 9, vinte: 2, nulle: 3, perse: 3, gf: 6, gs: 9 },
-  { nome: "Reggina", logo: "../img/reggina-logo.png", punti: 6, vinte: 1, nulle: 3, perse: 4, gf: 4, gs: 9 },
-  { nome: "Inter", logo: "../img/inter-logo.png", punti: 11, vinte: 3, nulle: 2, perse: 3, gf: 15, gs: 10 },
-  { nome: "Sampdoria", logo: "../img/sampdoria-logo.png", punti: 7, vinte: 0, nulle: 7, perse: 1, gf: 6, gs: 7 },
-  { nome: "Lazio", logo: "../img/lazio-logo.png", punti: 8, vinte: 1, nulle: 5, perse: 2, gf: 3, gs: 4 },
-  { nome: "Roma", logo: "../img/roma-logo.png", punti: 7, vinte: 1, nulle: 4, perse: 3, gf: 6, gs: 6 },
-  { nome: "Bari", logo: "../img/bari-logo.png", punti: 9, vinte: 2, nulle: 3, perse: 3, gf: 5, gs: 5 },
-  { nome: "Genoa", logo: "../img/genoa-logo.png", punti: 10, vinte: 3, nulle: 1, perse: 4, gf: 6, gs: 7 },
-];
-
-function generaClassifica() {
-  const container = document.getElementById("classifica-container");
-  container.innerHTML = "";
-
-  // Calcola la differenza reti (gf - gs) e le partite giocate (v + n + p) per ogni squadra
-  const classificaMarcata = classificaDati.map(squadra => {
-    return {
-      ...squadra,
-      giocate: squadra.vinte + squadra.nulle + squadra.perse,
-      dr: squadra.gf - squadra.gs
-    };
-  });
-
-  // Ordina l'array: prima per punti, se pari per Differenza Reti (DR), se pari per Gol Fatti (GF)
-  classificaMarcata.sort((a, b) => {
-    if (b.punti !== a.punti) return b.punti - a.punti;
-    if (b.dr !== a.dr) return b.dr - a.dr;
-    return b.gf - a.gf;
-  });
-
-  // Crea la struttura della tabella HTML
-  const tabella = document.createElement("table");
-  tabella.classList.add("tabella-classifica");
-
-  // Intestazione della tabella
-  tabella.innerHTML = `
-    <thead>
-      <tr>
-        <th>Pos</th>
-        <th class="text-left">Squadra</th>
-        <th>Pti</th>
-        <th>G</th>
-        <th>V</th>
-        <th>P</th>
-        <th>S</th>
-        <th>GF</th>
-        <th>GS</th>
-        <th>DR</th>
-      </tr>
-    </thead>
-    <tbody>
-    </tbody>
-  `;
-
-  const tbody = tabella.querySelector("tbody");
-
-  // Popola le righe della classifica
-  classificaMarcata.forEach((squadra, index) => {
-    const riga = document.createElement("tr");
-    
-    riga.innerHTML = `
-      <td>${index + 1}</td>
-      <td class="text-left-flex">
-        <img src="${squadra.logo}" alt="${squadra.nome}" class="classifica-logo">
-        <span class="classifica-nome">${squadra.nome}</span>
-      </td>
-      <td><strong>${squadra.punti}</strong></td>
-      <td>${squadra.giocate}</td>
-      <td>${squadra.vinte}</td>
-      <td>${squadra.nulle}</td>
-      <td>${squadra.perse}</td>
-      <td>${squadra.gf}</td>
-      <td>${squadra.gs}</td>
-      <td>${squadra.dr > 0 ? '+' + squadra.dr : squadra.dr}</td>
-    `;
-    tbody.appendChild(riga);
-  });
-
-  container.appendChild(tabella);
+// ---------- Navigazione ----------
+function mostra() {
+  const [scheda, arg] = (location.hash.replace("#", "") || "classifica").split("/");
+  const fn = pagine[scheda] || pagine.classifica;
+  document.getElementById("contenuto").innerHTML = fn(arg);
+  const attiva = scheda === "squadra" ? "squadre" : pagine[scheda] ? scheda : "classifica";
+  document.querySelectorAll(".schede a").forEach((a) => a.classList.toggle("attiva", a.dataset.scheda === attiva));
+  collega(scheda);
 }
 
-// Modifica l'ascoltatore finale per caricare entrambe le funzioni
-document.addEventListener("DOMContentLoaded", () => {
-  generaCalendario();
-  generaClassifica();
+function collega(scheda) {
+  const sel = document.getElementById("sel-giornata");
+  if (sel) sel.addEventListener("change", () => (document.getElementById("box-classifica").innerHTML = htmlTabellaClassifica(Number(sel.value))));
+
+  document.querySelectorAll(".selettore-giornate button").forEach((b) =>
+    b.addEventListener("click", () => (location.hash = "risultati/" + b.dataset.g)));
+
+  document.querySelectorAll(".partita").forEach((el) =>
+    el.addEventListener("click", () => el.classList.toggle("aperta")));
+
+  const chip = document.getElementById("chip");
+  if (chip) {
+    const graf = document.getElementById("grafico");
+    const scelte = new Set();
+    chip.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const s = b.dataset.s;
+      scelte.has(s) ? scelte.delete(s) : scelte.add(s);
+      b.classList.toggle("attivo", scelte.has(s));
+      b.setAttribute("aria-pressed", scelte.has(s));
+      graf.classList.toggle("filtro", scelte.size > 0);
+      graf.querySelectorAll(".serie").forEach((g) => {
+        g.classList.toggle("evidenziata", scelte.has(g.dataset.s));
+        if (scelte.has(g.dataset.s)) g.parentNode.appendChild(g);
+      });
+    }));
+  }
+  window.scrollTo(0, 0);
+}
+
+// ---------- Avvio ----------
+document.getElementById("titolo").textContent = STAGIONE.titolo;
+document.getElementById("sottotitolo").textContent = STAGIONE.sottotitolo;
+document.title = `${STAGIONE.titolo} - ${STAGIONE.sottotitolo}`;
+const logoComp = document.getElementById("logo-competizione");
+if (STAGIONE.logo) logoComp.src = R + STAGIONE.logo; else logoComp.remove();
+const totale = STAGIONE.giornateTotali || GIORNATE.length;
+document.getElementById("stato-giornata").innerHTML = `Giornata ${ultimaGiornata}<br><small>di ${totale}</small>`;
+document.getElementById("piede-giornata").textContent = `${ultimaGiornata}ª giornata`;
+window.addEventListener("hashchange", mostra);
+let eraStretto = window.innerWidth < 600;
+window.addEventListener("resize", () => {
+  const ora = window.innerWidth < 600;
+  if (ora !== eraStretto && document.querySelector(".grafico")) { eraStretto = ora; mostra(); }
+  eraStretto = ora;
 });
+mostra();
