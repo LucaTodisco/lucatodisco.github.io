@@ -24,7 +24,7 @@
 const STAGIONE = {
   titolo: "Serie A",
   sottotitolo: "Stagione 2",
-  logo: "competitions/stagione2/seriea-logo.png",
+  logo: "",   // percorso del logo della competizione dentro img/ (vuoto = nessun logo)
   cartella: "stagione2",
   giornateTotali: 22,
   risorse: "../img/",
