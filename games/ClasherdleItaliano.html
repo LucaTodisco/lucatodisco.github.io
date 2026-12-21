@@ -3,26 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./ClasherdleItaliano/ClasherdleItaliano.css">
     <title>Clasherdle Italiano</title>
+    <meta name="description" content="Indovina la carta segreta di Clash Royale in 5 tentativi.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Clasherdle Italiano">
+    <meta property="og:description" content="Indovina la carta segreta di Clash Royale in 5 tentativi.">
+    <meta property="og:url" content="https://lucatodisco.github.io/games/ClasherdleItaliano.html">
+    <meta property="og:image" content="https://lucatodisco.github.io/img/general/anteprima.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../img/general/favicon.png">
+    <link rel="apple-touch-icon" href="../img/general/icona-telefono.png">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <div id="game-container">
-        <h1>Clasherdle Italiano!</h1>
-        
-        <!-- Nuova nota per i giocatori -->
-        <p class="game-note">💡 Nota: La carta Specchio ha valore 0 di elisir. È presente solo l'Imperatrice degli spiriti in volo.</p>
-        
-        <input type="text" id="guess-input" oninput="filtraCarte()" placeholder="Inserisci il nome della carta">
-        <div id="suggestions-list" class="suggestions"></div>
-        <button onclick="verificaCarta()">Indovina</button>
-        <button onclick="restartGame()">Restart</button>
-        <p>Tentativi rimasti: <span id="tentativiNum">5</span></p>
-        <div id="hint"></div>
-        <div id="tentativa-carta"></div>
-        <div id="historical-attempts" class="historical-attempts"></div>
-    </div>
-    
+
+    <nav class="barra" aria-label="Navigazione">
+        <a href="../ContentCreator.html" class="btn-piccolo secondario">&larr; Minigiochi</a>
+        <a href="../index.html" class="barra-marchio"><img src="../img/general/LogoFinal.png" alt="">Luca Todisco</a>
+    </nav>
+
+    <main class="contenuto gioco">
+        <div class="header">
+            <h1>Clasherdle Italiano!</h1>
+            <p>Indovina la carta segreta di Clash Royale in 5 tentativi.</p>
+        </div>
+
+        <div class="pannello" id="game-container">
+            <div class="riga-input">
+                <input type="text" id="guess-input" oninput="filtraCarte()" placeholder="Inserisci il nome della carta" aria-label="Nome della carta" autocomplete="off">
+                <div id="suggestions-list"></div>
+            </div>
+            <div class="bottoni">
+                <button class="btn-piccolo" onclick="verificaCarta()">Indovina</button>
+                <button class="btn-piccolo secondario" onclick="restartGame()">Ricomincia</button>
+            </div>
+            <p class="stato">Tentativi rimasti: <strong id="tentativiNum">5</strong></p>
+            <div id="hint" aria-live="polite"></div>
+            <div id="historical-attempts"></div>
+            <p class="nota">La carta Specchio ha valore 0 di elisir. È presente solo l'Imperatrice degli spiriti in volo.</p>
+        </div>
+    </main>
+
     <footer>
         <p>Sviluppato da <a href="https://linktr.ee/lucatodisco">Luca Todisco - Trusted Creator Supercell</a></p>
         <p>Questo materiale non è ufficiale e non è sponsorizzato da Supercell. Per ulteriori informazioni, consultare la <a href="https://supercell.com/en/fan-content-policy/it/">Politica sui Contenuti dei fan di Supercell</a></p>

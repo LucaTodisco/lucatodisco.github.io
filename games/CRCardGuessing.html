@@ -1,22 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Clash Royale Card Guessing</title>
-  <link rel="stylesheet" href="./CRCardGuessing/CRCardGuessing_style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Royale Card Guessing</title>
+    <meta name="description" content="Indovina la carta di Clash Royale scoprendo una lettera alla volta, in italiano o in inglese.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Clash Royale Card Guessing">
+    <meta property="og:description" content="Indovina la carta di Clash Royale scoprendo una lettera alla volta, in italiano o in inglese.">
+    <meta property="og:url" content="https://lucatodisco.github.io/games/CRCardGuessing.html">
+    <meta property="og:image" content="https://lucatodisco.github.io/img/general/anteprima.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../img/general/favicon.png">
+    <link rel="apple-touch-icon" href="../img/general/icona-telefono.png">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
-  <h1>Clash Royale Card Guessing</h1>
-  <div id="word-images" class="word-images"></div>
-  <button id="new-word-button">New Card</button>
-  <button id="reveal-button">Reveal Card</button>
-  <button id="toggle-language-button">Change Language</button>
-  <br><br>
-  <font face="Calibri" size="5">1.1 Version - Dicembre 2026</font>
-  <script src="./CRCardGuessing/CRCardGuessing_script.js"></script>
-</body>
 
+    <nav class="barra" aria-label="Navigazione">
+        <a href="../ContentCreator.html" class="btn-piccolo secondario">&larr; Minigiochi</a>
+        <a href="../index.html" class="barra-marchio"><img src="../img/general/LogoFinal.png" alt="">Luca Todisco</a>
+    </nav>
+
+    <main class="contenuto gioco">
+        <div class="header">
+            <h1>Clash Royale Card Guessing</h1>
+            <p>Tocca i trattini per scoprire le lettere e indovina la carta.</p>
+        </div>
+
+        <div class="pannello pannello-largo">
+            <div id="word-images"></div>
+            <div class="bottoni">
+                <button id="new-word-button" class="btn-piccolo">Nuova Carta</button>
+                <button id="reveal-button" class="btn-piccolo secondario">Rivela Carta</button>
+                <button id="toggle-language-button" class="btn-piccolo secondario">Cambia Lingua</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sviluppato da <a href="https://linktr.ee/lucatodisco">Luca Todisco - Trusted Creator Supercell</a></p>
+        <p>Questo materiale non è ufficiale e non è sponsorizzato da Supercell. Per ulteriori informazioni, consultare la <a href="https://supercell.com/en/fan-content-policy/it/">Politica sui Contenuti dei fan di Supercell</a></p>
+        <p>Ultimo aggiornamento: Dicembre 2026</p>
+    </footer>
+
+    <script src="./CRCardGuessing/CRCardGuessing_script.js"></script>
+</body>
 </html>
