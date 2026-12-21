@@ -8,6 +8,10 @@ const COLORI_SQUADRE = {
   bari: "#e53935", cagliari: "#8e244d", fiorentina: "#6a2c91", genoa: "#455a64",
   inter: "#0d47a1", juventus: "#111111", lazio: "#4fc3f7", napoli: "#0288d1",
   parma: "#f9a825", reggina: "#a1887f", roma: "#ef6c00", sampdoria: "#2e7d32",
+  atalanta: "#1e40af", bologna: "#b71c1c", cesena: "#111111", empoli: "#29b6f6",
+  hellasverona: "#f9a825", milan: "#e53935", monza: "#c2185b", palermo: "#f06292",
+  perugia: "#6d4c41", sassuolo: "#2e7d32", torino: "#7b1f2b", udinese: "#9e9e9e",
+  venezia: "#ef6c00", wedevis: "#00897b",
 };
 const COLORI_RISERVA = ["#00897b", "#c2185b", "#5d4037", "#7cb342", "#3949ab", "#f4511e", "#6d4c41", "#00acc1"];
 
@@ -16,9 +20,11 @@ const percorso = {
   logo: (s) => R + SQUADRE[s].logo,
   maglia: (s, tipo) => `${R}kits/${STAGIONE.cartella}/${SQUADRE[s].maglie}-${tipo}.png`,
   pallone: (p) => `${R}balls/${STAGIONE.cartella}/${p}.png`,
-  stadio: (p) => `${R}stadiums/${p.stadio || p.casa}-${p.meteo || "giorno-sereno"}.png`,
+  stadio: (p) => `${R}stadiums/${fotoStadio(p.stadio || p.casa)}-${p.meteo || "giorno-sereno"}.png`,
 };
 
+// Le foto dello stadio si chiamano come la squadra, salvo "fotoStadio" in SQUADRE (es. il Milan usa quelle dell'Inter)
+const fotoStadio = (s) => (SQUADRE[s] && SQUADRE[s].fotoStadio) || s;
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const nome = (s) => (SQUADRE[s] ? SQUADRE[s].nome : s);
 const giocata = (p) => Array.isArray(p.gol);
@@ -171,6 +177,10 @@ function htmlPartita(p) {
 // ---------- Pagine ----------
 const pagine = {
   classifica() {
+    if (!giornateGiocate.length) {
+      return `${htmlProssima()}<h2 class="sezione">Classifica</h2>${htmlTabellaClassifica(0)}
+        <div class="legenda">Nessuna partita giocata finora.</div>`;
+    }
     const opzioni = giornateGiocate.slice().reverse().map((n) => `<option value="${n}">dopo la ${n}ª giornata</option>`).join("");
     return `${htmlProssima()}
       <h2 class="sezione">Classifica
@@ -181,6 +191,7 @@ const pagine = {
   },
 
   risultati(numero) {
+    if (!GIORNATE.length) return `<h2 class="sezione">Risultati</h2><div class="scheda-card vuoto-msg">Il calendario non è ancora stato inserito.</div>`;
     const n = Number(numero) || (prossimaGiornata && prossimaGiornata.partite.some(giocata) ? prossimaGiornata.numero : ultimaGiornata || 1);
     const g = GIORNATE.find((x) => x.numero === n) || GIORNATE[0];
     const bottoni = GIORNATE.map((x) => {
@@ -196,7 +207,7 @@ const pagine = {
 
   marcatori() {
     const lista = classificaMarcatori();
-    if (!lista.length) return `<h2 class="sezione">Marcatori</h2><div class="scheda-card vuoto-msg">Nessun gol ancora.</div>`;
+    if (!lista.length) return `<h2 class="sezione">Marcatori</h2><div class="scheda-card vuoto-msg">Nessun marcatore inserito.</div>`;
     const max = lista[0].gol;
     const top = lista.filter((x) => x.gol === max);
     const podio = top.slice(0, 4).map((x) => `<a class="podio-card" href="#squadra/${x.sigla}">
@@ -284,7 +295,7 @@ const pagine = {
       `<figure><img loading="lazy" src="${percorso.maglia(s, m.tipo)}" alt="">${esc(m.tipo)} · ${m.volte}×</figure>`).join("") : `<div class="vuoto-msg">Nessuna partita giocata</div>`;
 
     return `<a class="indietro" href="#squadre">← Tutte le squadre</a>
-      <div class="squadra-hero" style="background-image:url('${R}stadiums/${s}-${meteoStadio}.png')">
+      <div class="squadra-hero" style="background-image:url('${R}stadiums/${fotoStadio(s)}-${meteoStadio}.png')">
         <div class="squadra-hero-dentro">
           <img class="logo" src="${percorso.logo(s)}" alt="">
           <div><h2>${esc(nome(s))}</h2><div class="stadio">${esc(SQUADRE[s].stadio)}</div><div style="margin-top:8px">${htmlForma(x.esiti)}</div></div>
@@ -324,7 +335,7 @@ function svgAndamento(sigle, singola) {
   const Y = (p) => su + ((p - 1) * (H - su - giu)) / (tot - 1);
   let assi = "";
   for (let p = 1; p <= tot; p++) {
-    if (singola && p !== 1 && p !== tot && p % 3 !== 0) continue;
+    if (singola && p !== 1 && p !== tot && (p % 3 !== 0 || tot - p < 2)) continue;
     assi += `<line x1="${sx}" x2="${W - dx}" y1="${Y(p)}" y2="${Y(p)}" stroke="#eee"/><text x="${sx - 10}" y="${Y(p) + 4}" text-anchor="end">${p}</text>`;
   }
   giornateGiocate.forEach((g, i) => (assi += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${g}ª</text>`));
@@ -387,7 +398,16 @@ const logoComp = document.getElementById("logo-competizione");
 if (STAGIONE.logo) { logoComp.onerror = () => logoComp.remove(); logoComp.src = R + STAGIONE.logo; } else logoComp.remove();
 const totale = STAGIONE.giornateTotali || GIORNATE.length;
 document.getElementById("stato-giornata").innerHTML = `Giornata ${ultimaGiornata}<br><small>di ${totale}</small>`;
-document.getElementById("piede-giornata").textContent = `${ultimaGiornata}ª giornata`;
+document.getElementById("piede-giornata").textContent = `${STAGIONE.titolo} ${STAGIONE.sottotitolo} · ` +
+  (ultimaGiornata ? `aggiornato alla ${ultimaGiornata}ª giornata` : "in attesa della prima giornata");
+
+// Menu per passare da un campionato all'altro (elenco in competizioni.js)
+const navCamp = document.getElementById("campionati");
+if (navCamp && typeof COMPETIZIONI !== "undefined" && COMPETIZIONI.length > 1) {
+  const qui = decodeURIComponent(location.pathname.split("/").pop());
+  navCamp.innerHTML = COMPETIZIONI.map((c) =>
+    `<a href="${c.pagina}" class="${c.pagina === qui ? "attivo" : ""}">${esc(c.nome)}<small>${esc(c.stagione)}</small></a>`).join("");
+} else if (navCamp) navCamp.remove();
 window.addEventListener("hashchange", mostra);
 let eraStretto = window.innerWidth < 600;
 window.addEventListener("resize", () => {
