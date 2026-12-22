@@ -8,7 +8,9 @@ It is a single web page: nothing to install, works offline, and your files never
 
 ![PES6 Ball Lab](anteprima.png)
 
-**Languages:** English, Italiano, Español.
+**Languages:** English, Italiano, Español. Translation corrections and suggestions are welcome.
+
+This is not meant to replace the ball makers of the PES 6 community, whose work is on another level. It is a more accessible way in for anyone who wants to try making their own.
 
 ## Features
 - Brush, line, eraser and panel fill, painted straight on the 3D ball across the seams
