@@ -1,4 +1,4 @@
-# PES6 Ball Lab 1.1
+# PES6 Ball Lab 1.1.1
 
 Free ball editor for **Pro Evolution Soccer 6** (PC). Paint directly on the 3D ball, export the PNG, play.
 It is a single web page: nothing to install, works offline, and your files never leave your computer.
@@ -40,6 +40,10 @@ This is not meant to replace the ball makers of the PES 6 community, whose work 
 - Saved projects contain any custom `.bin` you used.
 
 ## Changelog
+**1.1.1** (23 December 2026)
+- Renaming layers is easier: pencil button, F2 or the Name field
+- Layers are dragged by their handle
+
 **1.1** (23 December 2026)
 - French translation
 - Random ball generator, quick views, keyboard shortcuts and a help window
