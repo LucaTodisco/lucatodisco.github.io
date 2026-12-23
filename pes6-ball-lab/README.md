@@ -8,7 +8,7 @@ It is a single web page: nothing to install, works offline, and your files never
 
 ![PES6 Ball Lab](anteprima.png)
 
-**Languages:** English, Italiano, Español. Translation corrections and suggestions are welcome.
+**Languages:** English, Italiano, Español, Français. Translation corrections and suggestions are welcome.
 
 This is not meant to replace the ball makers of the PES 6 community, whose work is on another level. It is a more accessible way in for anyone who wants to try making their own.
 
@@ -19,13 +19,17 @@ This is not meant to replace the ball makers of the PES 6 community, whose work 
 - Ready-made patterns: 32 panels, stars, circles, stripes, gradients, marble, textures
 - Opens your own ball models (`.bin`) and your existing `balls` folder through `map.txt`
 - Moves a design from one ball model to another
+- One-click install (Chrome and Edge on PC): writes the PNG, the model and the `map.txt` line into your `balls` folder, and keeps a backup of `map.txt`
+- Random ball generator, quick views, keyboard shortcuts (press **?** in the editor), works on phones too
 - Exports PNG at 512, 1024 or 2048, with the `map.txt` line ready to paste
 
 ## How to use it
 1. Open the page in Chrome or Edge.
 2. Start from the base ball, or load your own models with **Load .bin** or **Open an existing ball**.
 3. Paint, then press **Export PNG**.
-4. Put the PNG in `GDB\balls\Custom`, the model in `GDB\balls\mdl`, and paste the line into `map.txt` before `#EndMap`.
+4. Press **Install in the game** and choose your `balls` folder. Done!
+
+To install by hand instead: put the PNG in `GDB\balls\Custom`, the model in `GDB\balls\mdl`, and paste the line into `map.txt` before `#EndMap`.
 
 Back up your `map.txt` before editing it.
 
