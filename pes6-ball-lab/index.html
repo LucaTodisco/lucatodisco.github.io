@@ -25,6 +25,7 @@ input[type=range],input[type=checkbox]{accent-color:var(--acc)}input[type=color]
 dialog{border:0;border-radius:9px;padding:18px 20px;max-width:min(640px,92vw);width:560px;color:var(--ink);background:var(--pan)}dialog::backdrop{background:#0006}dialog h2{font-size:16px}dialog code{display:block;background:var(--pap);padding:9px;border-radius:5px;word-break:break-all;user-select:all;margin:6px 0}
 #lib{max-height:50vh;overflow:auto;margin-top:8px}#lib button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:none;white-space:normal}#lib button:hover{background:var(--accs)}#lib small{color:var(--mut);display:block}
 @media(max-width:900px){body{grid-template:auto 1fr auto/64px 1fr;overflow:auto}aside{grid-column:1/-1;border-left:0;border-top:1px solid var(--ln);max-height:44vh}}
+#nogl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,86%);background:var(--pan);padding:18px 20px;border-radius:9px;font-size:15px;margin:0}
 #lays{max-height:236px;overflow:auto}
 @media(max-width:700px){body{display:block;overflow:auto;height:auto}
 header{flex-wrap:nowrap;overflow-x:auto}header>*{flex:none}header .sp{display:none}#mdl{width:150px}
@@ -153,6 +154,7 @@ function frameOf(G){
 
 /* ---------- WebGL ---------- */
 const cv=document.getElementById('gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:false});
+if(!gl){const m={it:'Il tuo browser non riesce a usare la grafica 3D (WebGL 2). Aggiorna Chrome o Edge e attiva l’accelerazione hardware nelle impostazioni del browser, poi ricarica la pagina.',en:'Your browser can’t use 3D graphics (WebGL 2). Update Chrome or Edge, turn on hardware acceleration in the browser settings, then reload the page.',es:'Tu navegador no puede usar gráficos 3D (WebGL 2). Actualiza Chrome o Edge, activa la aceleración por hardware en los ajustes del navegador y recarga la página.',fr:'Ton navigateur ne peut pas utiliser la 3D (WebGL 2). Mets à jour Chrome ou Edge, active l’accélération matérielle dans les paramètres du navigateur, puis recharge la page.'},l=(navigator.language||'en').slice(0,2),e=document.createElement('p');e.id='nogl';e.setAttribute('role','alert');e.textContent=m[l]||m.en;document.getElementById('stage').append(e);throw Error('WebGL 2 non disponibile')}
 const HEAD=`#version 300 es
 precision highp float;precision highp int;precision highp usampler2D;precision highp samplerCube;
 `,MASK=`in vec3 vP;in vec2 vUV;flat in int vPan;uniform uvec4 uMask[2];uniform bool uUse;out vec4 o;
