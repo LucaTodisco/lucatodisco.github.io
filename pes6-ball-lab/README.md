@@ -1,4 +1,4 @@
-# PES6 Ball Lab 1.1.1
+# PES6 Ball Lab 1.2
 
 Free ball editor for **Pro Evolution Soccer 6** (PC). Paint directly on the 3D ball, export the PNG, play.
 It is a single web page: nothing to install, works offline, and your files never leave your computer.
@@ -19,7 +19,7 @@ This is not meant to replace the ball makers of the PES 6 community, whose work 
 - Ready-made patterns: 32 panels, stars, circles, stripes, gradients, marble, textures
 - Opens your own ball models (`.bin`) and your existing `balls` folder through `map.txt`
 - Moves a design from one ball model to another
-- Random ball generator, quick views, keyboard shortcuts (press **?** in the editor), works on phones too
+- Random ball generator, quick views, keyboard shortcuts (press **Guide** in the editor), works on phones too
 - Exports PNG at 512, 1024 or 2048, with the `map.txt` line ready to paste
 
 ## How to use it
@@ -40,6 +40,11 @@ This is not meant to replace the ball makers of the PES 6 community, whose work 
 - Saved projects contain any custom `.bin` you used.
 
 ## Changelog
+**1.2** (23 December 2026)
+- New look, shared with the other PES6 tools: dark top bar, light blue accents, larger text
+- Language buttons (IT EN ES FR) instead of the menu
+- On phones, Export PNG is always visible at the top
+
 **1.1.1** (23 December 2026)
 - Renaming layers is easier: pencil button, F2 or the Name field
 - Layers are dragged by their handle
@@ -55,7 +60,7 @@ This is not meant to replace the ball makers of the PES 6 community, whose work 
 - First release
 
 ## Credits
-Made by [lucatodisco](https://linktr.ee/lucatodisco) with the help of Claude.
+Made by [Luca Todisco](https://linktr.ee/lucatodisco) with the help of Claude.
 League: [LT PES League ITA](https://linktr.ee/lt.pesleagueita)
 Support: [Ko-fi](https://ko-fi.com/lucatodisco)
 
