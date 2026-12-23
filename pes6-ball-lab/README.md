@@ -4,7 +4,7 @@ Free ball editor for **Pro Evolution Soccer 6** (PC). Paint directly on the 3D b
 It is a single web page: nothing to install, works offline, and your files never leave your computer.
 
 **Try it online:** https://lucatodisco.github.io/pes6-ball-lab/  
-**Offline version:** [download from MEGA](https://mega.nz/file/ZY12kTTS#xb89-2KZCBiV9tEjnAx5pHMbuIU9DsYEY9pm-AK0I14)
+**Offline version:** [download from MEGA](https://mega.nz/folder/BYsAmZ5Q#qcVHluRajTo3GdpjJB6GcA)
 
 ![PES6 Ball Lab](anteprima.png)
 
